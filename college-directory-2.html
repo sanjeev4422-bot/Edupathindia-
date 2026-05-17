@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduPath India – Course Search Engine</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<style>
+:root{--bg:#05080f;--surf:#0c1220;--card:#111827;--border:#1a2540;--border2:#243050;--a:#4f9cff;--a2:#a78bfa;--a3:#34d399;--gold:#fbbf24;--rose:#f43f5e;--text:#f1f5f9;--sub:#94a3b8;--dim:#4b5e7a;}
+*{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Cabinet Grotesk',sans-serif;min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-thumb{background:#1e3050;border-radius:4px;}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 700px 500px at 15% 20%,rgba(79,156,255,.07),transparent),radial-gradient(ellipse 600px 400px at 85% 70%,rgba(167,139,250,.06),transparent);}
+header{position:sticky;top:0;z-index:100;background:rgba(5,8,15,.92);border-bottom:1px solid var(--border);backdrop-filter:blur(16px);}
+.hdr{max-width:1300px;margin:0 auto;padding:0 1.5rem;height:62px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Clash Display',sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.02em;}
+.logo .dot{color:var(--a);}
+.logo-sub{font-size:.5rem;font-weight:400;color:var(--dim);text-transform:uppercase;letter-spacing:.2em;display:block;margin-top:1px;}
+.hpills{display:flex;gap:.5rem;}
+.hp{padding:.28rem .7rem;border-radius:100px;font-size:.68rem;font-weight:700;border:1px solid var(--border2);color:var(--sub);display:flex;align-items:center;gap:.3rem;}
+.hp span{color:var(--a);font-family:'Clash Display',sans-serif;}
+.hero{position:relative;z-index:1;text-align:center;padding:4.5rem 1.5rem 3rem;}
+.eyebrow{display:inline-flex;align-items:center;gap:.4rem;background:rgba(79,156,255,.08);border:1px solid rgba(79,156,255,.2);color:var(--a);font-size:.7rem;font-weight:700;padding:.3rem .9rem;border-radius:100px;margin-bottom:1.2rem;letter-spacing:.08em;text-transform:uppercase;}
+.hero h1{font-family:'Clash Display',sans-serif;font-size:clamp(2rem,5vw,3.6rem);font-weight:700;line-height:1.1;letter-spacing:-.03em;margin-bottom:.8rem;}
+.hero h1 .hl{background:linear-gradient(135deg,var(--a),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{color:var(--sub);font-size:1rem;max-width:500px;margin:0 auto 2.2rem;line-height:1.7;}
+.seng{max-width:740px;margin:0 auto;}
+.sbox{position:relative;margin-bottom:.85rem;}
+.sbox input{width:100%;padding:1.05rem 4.5rem 1.05rem 3.6rem;background:var(--surf);border:1.5px solid var(--border2);border-radius:16px;color:var(--text);font-size:1rem;font-family:'Cabinet Grotesk',sans-serif;font-weight:500;outline:none;transition:border-color .25s,box-shadow .25s;}
+.sbox input:focus{border-color:var(--a);box-shadow:0 0 0 4px rgba(79,156,255,.1),0 8px 24px rgba(0,0,0,.3);}
+.sbox input::placeholder{color:var(--dim);}
+.si{position:absolute;left:1.2rem;top:50%;transform:translateY(-50%);color:var(--a);font-size:1.05rem;}
+.scl{position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);background:var(--border2);border:none;color:var(--sub);width:28px;height:28px;border-radius:50%;cursor:pointer;display:none;align-items:center;justify-content:center;font-size:.78rem;}
+.scl:hover{background:var(--rose);color:#fff;}
+.scl.show{display:flex;}
+.sugg{position:absolute;top:calc(100% + .4rem);left:0;right:0;background:#0f1928;border:1px solid var(--border2);border-radius:12px;z-index:50;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.5);display:none;}
+.sugg.show{display:block;}
+.si2{padding:.7rem 1.1rem;cursor:pointer;display:flex;align-items:center;gap:.65rem;border-bottom:1px solid var(--border);transition:background .12s;}
+.si2:last-child{border-bottom:none;}
+.si2:hover{background:rgba(79,156,255,.07);}
+.si2-ic{color:var(--a);font-size:.8rem;width:18px;text-align:center;}
+.si2-txt strong{display:block;font-size:.85rem;font-weight:600;}
+.si2-txt small{color:var(--sub);font-size:.72rem;}
+.si2-cnt{margin-left:auto;background:rgba(79,156,255,.1);color:var(--a);font-size:.66rem;font-weight:700;padding:.18rem .5rem;border-radius:100px;}
+.qf-row{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin-bottom:.7rem;}
+.qf-lbl{color:var(--dim);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;align-self:center;margin-right:.1rem;}
+.qf{padding:.35rem .8rem;border-radius:100px;font-size:.73rem;font-weight:600;border:1px solid var(--border2);background:transparent;color:var(--sub);cursor:pointer;transition:all .16s;font-family:'Cabinet Grotesk',sans-serif;}
+.qf:hover{border-color:var(--a);color:var(--a);}
+.qf.act{background:var(--a);border-color:var(--a);color:#fff;}
+.qf.act2{background:var(--a2);border-color:var(--a2);color:#fff;}
+.pop{margin-top:.85rem;}
+.pop-lbl{color:var(--dim);font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.55rem;text-align:center;}
+.pop-tags{display:flex;flex-wrap:wrap;gap:.38rem;justify-content:center;}
+.ptag{padding:.32rem .78rem;border-radius:100px;font-size:.76rem;font-weight:600;background:var(--surf);border:1px solid var(--border);color:var(--sub);cursor:pointer;transition:all .16s;}
+.ptag:hover{background:rgba(79,156,255,.08);border-color:var(--a);color:var(--a);}
+.rs{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:0 1.5rem 5rem;}
+.disc{background:rgba(251,191,36,.05);border:1px solid rgba(251,191,36,.18);border-radius:10px;padding:.7rem 1.1rem;margin-bottom:1.3rem;display:flex;gap:.55rem;align-items:flex-start;}
+.disc i{color:var(--gold);flex-shrink:0;margin-top:2px;}
+.disc p{font-size:.73rem;color:var(--sub);line-height:1.6;}
+.disc strong{color:var(--gold);}
+.sbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;margin-bottom:1.3rem;padding:.9rem 1.2rem;background:var(--surf);border:1px solid var(--border);border-radius:12px;}
+.sbar-q{font-family:'Clash Display',sans-serif;font-size:1.05rem;font-weight:600;}
+.sbar-c{color:var(--sub);font-size:.82rem;}
+.tp{padding:.18rem .55rem;border-radius:100px;font-size:.67rem;font-weight:700;border:1px solid;}
+.tp1{background:rgba(251,191,36,.12);color:var(--gold);border-color:rgba(251,191,36,.3);}
+.tp2{background:rgba(79,156,255,.1);color:var(--a);border-color:rgba(79,156,255,.25);}
+.tpp{background:rgba(167,139,250,.1);color:var(--a2);border-color:rgba(167,139,250,.25);}
+.cres{display:flex;flex-direction:column;gap:1.1rem;}
+.cmc{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:border-color .2s,box-shadow .2s;}
+.cmc:hover{border-color:var(--border2);box-shadow:0 6px 24px rgba(0,0,0,.3);}
+.cmc-h{padding:1.1rem 1.3rem .75rem;display:flex;align-items:flex-start;gap:.9rem;cursor:pointer;}
+.cmc-img{width:68px;height:68px;border-radius:10px;object-fit:cover;flex-shrink:0;border:1px solid var(--border);}
+.cmc-inf{flex:1;min-width:0;}
+.cmc-nm{font-family:'Clash Display',sans-serif;font-size:1rem;font-weight:600;line-height:1.3;margin-bottom:.2rem;}
+.cmc-loc{color:var(--sub);font-size:.75rem;display:flex;align-items:center;gap:.22rem;margin-bottom:.45rem;}
+.cmc-loc i{color:var(--a);font-size:.68rem;}
+.ctags{display:flex;gap:.3rem;flex-wrap:wrap;}
+.ct{padding:.16rem .5rem;border-radius:100px;font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
+.ct1{background:rgba(251,191,36,.14);color:var(--gold);border:1px solid rgba(251,191,36,.28);}
+.ct2{background:rgba(79,156,255,.1);color:var(--a);border:1px solid rgba(79,156,255,.22);}
+.ctp{background:rgba(167,139,250,.1);color:var(--a2);border:1px solid rgba(167,139,250,.22);}
+.ctr{background:rgba(52,211,153,.08);color:var(--a3);border:1px solid rgba(52,211,153,.18);}
+.ctn{background:rgba(244,63,94,.08);color:var(--rose);border:1px solid rgba(244,63,94,.18);}
+.ctm{background:rgba(52,211,153,.08);color:var(--a3);border:1px solid rgba(52,211,153,.18);}
+.cmc-r{display:flex;flex-direction:column;align-items:flex-end;gap:.45rem;flex-shrink:0;}
+.nirf-tag{font-size:.67rem;color:var(--gold);font-weight:700;display:flex;align-items:center;gap:.22rem;}
+.tbtn{background:rgba(79,156,255,.08);border:1px solid rgba(79,156,255,.2);color:var(--a);padding:.38rem .85rem;border-radius:7px;font-size:.73rem;font-weight:700;cursor:pointer;font-family:'Cabinet Grotesk',sans-serif;display:flex;align-items:center;gap:.32rem;transition:all .16s;white-space:nowrap;}
+.tbtn:hover{background:var(--a);color:#fff;}
+.wlink{color:var(--a);font-size:.67rem;text-decoration:none;display:flex;align-items:center;gap:.22rem;}
+.mc{border-top:1px solid var(--border);padding:0 1.3rem;max-height:0;overflow:hidden;transition:max-height .32s ease,padding .32s ease;}
+.mc.open{max-height:700px;padding:.75rem 1.3rem 1.1rem;}
+.mc-hd{font-size:.68rem;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.7rem;display:flex;align-items:center;gap:.35rem;}
+.mc-hd i{color:var(--a2);}
+.mct{width:100%;border-collapse:collapse;}
+.mct thead th{background:var(--surf);color:var(--dim);font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;padding:.5rem .75rem;text-align:left;}
+.mct thead th:first-child{border-radius:7px 0 0 7px;}
+.mct thead th:last-child{border-radius:0 7px 7px 0;}
+.mct tbody tr{border-bottom:1px solid var(--border);transition:background .1s;}
+.mct tbody tr:last-child{border-bottom:none;}
+.mct tbody tr:hover{background:rgba(79,156,255,.04);}
+.mct td{padding:.6rem .75rem;font-size:.8rem;vertical-align:top;}
+.cnc{font-weight:700;}
+.lv{display:inline-block;padding:.13rem .4rem;border-radius:100px;font-size:.58rem;font-weight:800;text-transform:uppercase;margin-left:.32rem;}
+.lug{background:rgba(79,156,255,.14);color:var(--a);}
+.lpg{background:rgba(167,139,250,.14);color:var(--a2);}
+.lphd{background:rgba(251,191,36,.14);color:var(--gold);}
+.ldip{background:rgba(52,211,153,.14);color:var(--a3);}
+.feec{color:var(--a3);font-weight:800;font-family:'Clash Display',sans-serif;font-size:.78rem;}
+.durc{color:var(--sub);}
+.elic{color:var(--text);font-size:.74rem;line-height:1.4;}
+.entc{color:var(--dim);font-size:.7rem;}
+.vl{display:inline-flex;align-items:center;gap:.3rem;margin-top:.7rem;padding:.48rem .95rem;background:transparent;border:1px solid var(--a);color:var(--a);border-radius:7px;text-decoration:none;font-size:.76rem;font-weight:700;transition:all .18s;}
+.vl:hover{background:var(--a);color:#fff;}
+.intro{text-align:center;padding:4rem 2rem;}
+.intro-ic{font-size:3.2rem;margin-bottom:.9rem;display:block;background:linear-gradient(135deg,var(--a),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.intro h2{font-family:'Clash Display',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:.45rem;}
+.intro p{color:var(--sub);font-size:.88rem;max-width:380px;margin:0 auto;}
+.empty{text-align:center;padding:3rem 2rem;color:var(--sub);}
+.empty i{font-size:2.2rem;display:block;margin-bottom:.9rem;opacity:.3;}
+.pag{display:flex;justify-content:center;gap:.38rem;margin-top:1.8rem;flex-wrap:wrap;}
+.pp{padding:.38rem .8rem;border-radius:7px;background:transparent;border:1px solid var(--border);color:var(--sub);font-size:.78rem;cursor:pointer;transition:all .16s;font-family:'Cabinet Grotesk',sans-serif;}
+.pp:hover,.pp.pa{background:var(--a);border-color:var(--a);color:#fff;}
+footer{position:relative;z-index:1;background:var(--surf);border-top:1px solid var(--border);padding:1.4rem;text-align:center;}
+footer p{color:var(--dim);font-size:.74rem;}
+footer a{color:var(--a);text-decoration:none;}
+@media(max-width:768px){.hpills{display:none;}.mct td,.mct th{padding:.42rem .42rem;font-size:.7rem;}}
+</style></head><body>
+<header><div class="hdr">
+  <div class="logo">EduPath<span class="dot">.</span>in<span class="logo-sub">Course Search Engine · UP · Delhi · NCR</span></div>
+  <div class="hpills">
+    <div class="hp"><i class="fas fa-university"></i><span id="totC">105</span> Colleges</div>
+    <div class="hp"><i class="fas fa-book-open"></i><span id="totCr">500+</span> Courses</div>
+    <div class="hp"><i class="fas fa-map-marker-alt"></i><span>3</span> Regions</div>
+  </div>
+</div></header>
+<section class="hero">
+  <div class="eyebrow"><i class="fas fa-search"></i> India's Smartest College Search · 2025</div>
+  <h1>Search a <span class="hl">Course</span>,<br/>Find Your College</h1>
+  <p>Type any course — B.Tech, MBBS, MBA, LLB, M.Des — and instantly see every college offering it with fees, eligibility & campus info.</p>
+  <div class="seng">
+    <div class="sbox">
+      <i class="fas fa-search si"></i>
+      <input type="text" id="si" placeholder="e.g. B.Tech, MBBS, MBA, LLB, Ph.D, M.Des, BBA..." autocomplete="off" oninput="hs()" onfocus="showS()" onblur="hideS()"/>
+      <button class="scl" id="scl" onclick="cls()"><i class="fas fa-times"></i></button>
+      <div class="sugg" id="sugg"></div>
+    </div>
+    <div class="qf-row">
+      <span class="qf-lbl"><i class="fas fa-map-marker-alt"></i> Region:</span>
+      <button class="qf act" onclick="setF('r','all',this)">All</button>
+      <button class="qf" onclick="setF('r','delhi',this)">🏛 Delhi</button>
+      <button class="qf" onclick="setF('r','ncr',this)">🏙 NCR</button>
+      <button class="qf" onclick="setF('r','up',this)">🎓 UP</button>
+      <span style="color:var(--border2)">|</span>
+      <span class="qf-lbl"><i class="fas fa-layer-group"></i> Tier:</span>
+      <button class="qf act2" onclick="setF('t','all',this)">All</button>
+      <button class="qf" onclick="setF('t','1',this)">⭐ Tier 1</button>
+      <button class="qf" onclick="setF('t','2',this)">🔹 Tier 2</button>
+      <button class="qf" onclick="setF('t','private',this)">🏢 Private</button>
+    </div>
+    <div class="pop">
+      <div class="pop-lbl"><i class="fas fa-fire" style="color:var(--rose)"></i> Popular Searches</div>
+      <div class="pop-tags">
+        <span class="ptag" onclick="qs('B.Tech')">B.Tech</span>
+        <span class="ptag" onclick="qs('MBBS')">MBBS</span>
+        <span class="ptag" onclick="qs('MBA')">MBA</span>
+        <span class="ptag" onclick="qs('LLB')">LLB</span>
+        <span class="ptag" onclick="qs('M.Tech')">M.Tech</span>
+        <span class="ptag" onclick="qs('Ph.D')">Ph.D</span>
+        <span class="ptag" onclick="qs('B.A.')">B.A.</span>
+        <span class="ptag" onclick="qs('B.Sc')">B.Sc</span>
+        <span class="ptag" onclick="qs('B.Com')">B.Com</span>
+        <span class="ptag" onclick="qs('B.Des')">B.Des</span>
+        <span class="ptag" onclick="qs('M.Sc')">M.Sc</span>
+        <span class="ptag" onclick="qs('PGDM')">PGDM</span>
+        <span class="ptag" onclick="qs('BBA')">BBA</span>
+        <span class="ptag" onclick="qs('BCA')">BCA</span>
+        <span class="ptag" onclick="qs('BDS')">BDS</span>
+        <span class="ptag" onclick="qs('B.Pharm')">B.Pharm</span>
+        <span class="ptag" onclick="qs('LLM')">LLM</span>
+        <span class="ptag" onclick="qs('MCA')">MCA</span>
+        <span class="ptag" onclick="qs('M.A.')">M.A.</span>
+        <span class="ptag" onclick="qs('PGPM')">PGPM</span>
+        <span class="ptag" onclick="qs('MD')">MD / MS</span>
+        <span class="ptag" onclick="qs('B.Sc Nursing')">B.Sc Nursing</span>
+        <span class="ptag" onclick="qs('B.Sc Agriculture')">B.Sc Agriculture</span>
+        <span class="ptag" onclick="qs('Executive MBA')">Executive MBA</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="rs" id="rs">
+  <div class="intro" id="intro">
+    <span class="intro-ic"><i class="fas fa-graduation-cap"></i></span>
+    <h2>Start Typing a Course</h2>
+    <p>Search any course above and instantly see all colleges offering it — with fees, eligibility & entrance exam details.</p>
+  </div>
+</div>
+<footer><p>© 2025 EduPath India &middot; Data from official university websites & NIRF 2025 &middot; <a href="#">Disclaimer</a></p></footer>
+<script>
+
+const C=[
+{id:1,n:"IIT Delhi",f:"IIT Delhi – Indian Institute of Technology",l:"Hauz Khas, New Delhi",r:"delhi",t:"1",na:"A++",ni:"#2 Engg | #3 Overall",w:"https://home.iitd.ac.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM, JEE Advanced rank",f:"₹2.28 L/yr",ex:"JEE Advanced"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech + GATE score",f:"₹17,600/yr",ex:"GATE"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 60%+, CAT",f:"₹1.98 L/yr",ex:"CAT"},
+{n:"M.Sc",lv:"pg",d:"2 Yrs",e:"BSc relevant + IIT JAM",f:"₹17,600/yr",ex:"IIT JAM"},
+{n:"M.Des",lv:"pg",d:"2 Yrs",e:"Degree in Design/Engg + CEED",f:"₹1.98 L/yr",ex:"CEED"},
+{n:"Ph.D",lv:"phd",d:"3–6 Yrs",e:"M.Tech/MSc + GATE/UGC-NET",f:"₹17,600/yr",ex:"Institute + Interview"},
+]},
+{id:2,n:"AIIMS Delhi",f:"AIIMS Delhi – All India Institute of Medical Sciences",l:"Ansari Nagar, New Delhi",r:"delhi",t:"1",na:"A++",ni:"#1 Medical",w:"https://www.aiims.edu",img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=200&q=80",c:[
+{n:"MBBS",lv:"ug",d:"5.5 Yrs",e:"10+2 PCB 60%+, NEET rank ≤48 (Gen)",f:"₹1,628/yr",ex:"NEET UG"},
+{n:"B.Sc Nursing (Hons)",lv:"ug",d:"4 Yrs",e:"10+2 PCB 55%+",f:"₹1,056/yr",ex:"AIIMS Nursing Exam"},
+{n:"MD / MS",lv:"pg",d:"3 Yrs",e:"MBBS + INI-CET score",f:"₹3,060/yr",ex:"INI-CET"},
+{n:"DM / M.Ch",lv:"pg",d:"3 Yrs",e:"MD/MS + Super-Specialty entrance",f:"₹3,060/yr",ex:"INI-CET SS"},
+{n:"M.Sc Biotechnology",lv:"pg",d:"2 Yrs",e:"BSc Life Sciences 60%+",f:"₹2,500/yr",ex:"AIIMS MSc Exam"},
+{n:"Ph.D",lv:"phd",d:"3–5 Yrs",e:"MBBS/MD/MSc + Interview",f:"₹3,060/yr",ex:"Interview"},
+]},
+{id:3,n:"JNU",f:"Jawaharlal Nehru University (JNU)",l:"New Mehrauli Road, New Delhi",r:"delhi",t:"1",na:"A++",ni:"#2 University",w:"https://www.jnu.ac.in",img:"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 55%+, CUET UG",f:"₹432/yr",ex:"CUET UG"},
+{n:"M.A.",lv:"pg",d:"2 Yrs",e:"Bachelor's 55%+, CUET PG",f:"₹432/yr",ex:"CUET PG"},
+{n:"M.Sc",lv:"pg",d:"2 Yrs",e:"BSc 55%+, CUET PG",f:"₹5,800/yr",ex:"CUET PG"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech + GATE",f:"₹5,800/yr",ex:"GATE"},
+{n:"MCA",lv:"pg",d:"2 Yrs",e:"BCA/BSc CS 55%+",f:"₹645/yr",ex:"CUET PG"},
+{n:"Ph.D",lv:"phd",d:"3–5 Yrs",e:"MA/MSc 55%+, UGC-NET",f:"₹432/yr",ex:"UGC-NET + Interview"},
+]},
+{id:4,n:"DTU",f:"Delhi Technological University (DTU)",l:"Shahbad Daulatpur, New Delhi",r:"delhi",t:"1",na:"A+",ni:"Top 50 Engg",w:"https://dtu.ac.in",img:"https://images.unsplash.com/photo-1527269534026-c86f4009eace?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 60%+, JEE Main",f:"₹1.64 L/yr",ex:"JEE Main"},
+{n:"BBA",lv:"ug",d:"3 Yrs",e:"10+2 any 60%+",f:"₹1.05 L/yr",ex:"CUET UG"},
+{n:"B.Des",lv:"ug",d:"4 Yrs",e:"10+2 any 60%+, UCEED",f:"₹1.64 L/yr",ex:"UCEED"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech + GATE",f:"₹1.64 L/yr",ex:"GATE"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 60%+, CAT/MAT",f:"₹2.1 L/yr",ex:"CAT / MAT"},
+{n:"Ph.D",lv:"phd",d:"3–5 Yrs",e:"M.Tech/MSc + GATE/UGC-NET",f:"₹50,000/yr",ex:"Institute Test"},
+]},
+{id:5,n:"University of Delhi",f:"University of Delhi (DU)",l:"North Campus, New Delhi",r:"delhi",t:"1",na:"A++",ni:"#11 University",w:"https://www.du.ac.in",img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 50%+, CUET UG",f:"₹8,000–18,000/yr",ex:"CUET UG"},
+{n:"B.Sc (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 PCB/PCM 50%+",f:"₹12,000–20,000/yr",ex:"CUET UG"},
+{n:"B.Com (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 Commerce 50%+",f:"₹8,000–18,000/yr",ex:"CUET UG"},
+{n:"LLB (5-yr integrated)",lv:"ug",d:"5 Yrs",e:"10+2 any 50%+",f:"₹15,000–25,000/yr",ex:"CLAT / DU LLB"},
+{n:"MBA (FMS)",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, CAT",f:"₹48,000 total",ex:"CAT"},
+{n:"M.A.",lv:"pg",d:"2 Yrs",e:"Bachelor's 50%+, CUET PG",f:"₹10,000–18,000/yr",ex:"CUET PG"},
+{n:"M.Com",lv:"pg",d:"2 Yrs",e:"B.Com 50%+, CUET PG",f:"₹12,000/yr",ex:"CUET PG"},
+{n:"Ph.D",lv:"phd",d:"3–5 Yrs",e:"MA/MSc 55%+, UGC-NET",f:"₹12,000–20,000/yr",ex:"CUET PhD"},
+]},
+{id:6,n:"Jamia Millia Islamia",f:"Jamia Millia Islamia (JMI)",l:"Jamia Nagar, New Delhi",r:"delhi",t:"1",na:"A+",ni:"#17 University",w:"https://www.jmi.ac.in",img:"https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 60%+, JEE Main/CUET",f:"₹1.35 L/yr",ex:"JEE Main / CUET"},
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 50%+, CUET",f:"₹8,000–15,000/yr",ex:"CUET UG"},
+{n:"BBA",lv:"ug",d:"3 Yrs",e:"10+2 any 50%+",f:"₹30,000/yr",ex:"JMI Entrance"},
+{n:"LLB (5-yr)",lv:"ug",d:"5 Yrs",e:"10+2 any 50%+, CLAT",f:"₹52,620/yr",ex:"CLAT"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech + GATE",f:"₹1.35 L/yr",ex:"GATE"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 55%+, CAT/MAT",f:"₹1.5 L/yr",ex:"CAT / MAT"},
+{n:"Ph.D",lv:"phd",d:"3–5 Yrs",e:"Master's 55%+, UGC-NET",f:"₹15,000/yr",ex:"JMI Entrance + Interview"},
+]},
+{id:7,n:"IIIT Delhi",f:"IIIT Delhi – Indraprastha Institute of IT",l:"Okhla Phase III, New Delhi",r:"delhi",t:"1",na:"A",ni:"Top 50 Engg",w:"https://www.iiitd.ac.in",img:"https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=200&q=80",c:[
+{n:"B.Tech CSE",lv:"ug",d:"4 Yrs",e:"10+2 PCM, JEE Main",f:"₹3.63 L/yr",ex:"JEE Main"},
+{n:"B.Tech ECE",lv:"ug",d:"4 Yrs",e:"10+2 PCM, JEE Main",f:"₹3.63 L/yr",ex:"JEE Main"},
+{n:"B.Tech CSAM",lv:"ug",d:"4 Yrs",e:"10+2 PCM, JEE Main",f:"₹3.63 L/yr",ex:"JEE Main"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech + GATE",f:"₹1.82 L/yr",ex:"GATE"},
+{n:"Ph.D",lv:"phd",d:"3–6 Yrs",e:"M.Tech + GATE/UGC-NET",f:"₹82,500/yr",ex:"Institute Test"},
+]},
+{id:8,n:"NIT Delhi",f:"NIT Delhi – National Institute of Technology",l:"Sector 23, Rohini, New Delhi",r:"delhi",t:"1",na:"A",ni:"Top 75 Engg",w:"https://nitdelhi.ac.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 60%+, JEE Main",f:"₹1.57 L/yr",ex:"JEE Main"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech + GATE",f:"₹1.57 L/yr",ex:"GATE"},
+{n:"Ph.D",lv:"phd",d:"3–5 Yrs",e:"M.Tech + GATE/UGC-NET",f:"₹50,000/yr",ex:"GATE + Interview"},
+]},
+{id:9,n:"IIFT Delhi",f:"IIFT Delhi – Indian Institute of Foreign Trade",l:"Qutab Institutional Area, New Delhi",r:"delhi",t:"1",na:"A",ni:"#6 Management",w:"https://www.iift.edu",img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=200&q=80",c:[
+{n:"MBA (International Business)",lv:"pg",d:"2 Yrs",e:"Graduation any 50%+, IIFT Exam",f:"₹9.08 L/yr",ex:"IIFT Entrance"},
+{n:"MBA (MHRM)",lv:"pg",d:"2 Yrs",e:"Graduation 50%+",f:"₹7.5 L/yr",ex:"IIFT Entrance"},
+{n:"Ph.D",lv:"phd",d:"4–5 Yrs",e:"Master's 55%+",f:"₹80,000/yr",ex:"IIFT PhD Entrance"},
+]},
+{id:10,n:"NSUT",f:"Netaji Subhas University of Technology (NSUT)",l:"Dwarka Sector 3, New Delhi",r:"delhi",t:"2",na:"A",ni:"Top 100 Engg",w:"https://www.nsut.ac.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 60%+, JEE Main",f:"₹1.57 L/yr",ex:"JEE Main"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech + GATE",f:"₹1.57 L/yr",ex:"GATE"},
+{n:"Ph.D",lv:"phd",d:"3–5 Yrs",e:"M.Tech + GATE",f:"₹50,000/yr",ex:"Institute Test"},
+]},
+{id:11,n:"Hindu College",f:"Hindu College (DU)",l:"North Campus, New Delhi",r:"delhi",t:"2",na:"A++",ni:"#1 College 2025",w:"https://www.hinducollege.ac.in",img:"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 90%+, CUET",f:"₹14,000/yr",ex:"CUET UG"},
+{n:"B.Sc (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 PCM/PCB 90%+, CUET",f:"₹14,000/yr",ex:"CUET UG"},
+{n:"M.A.",lv:"pg",d:"2 Yrs",e:"BA Hons 55%+, CUET PG",f:"₹10,000/yr",ex:"CUET PG"},
+]},
+{id:12,n:"SRCC",f:"Shri Ram College of Commerce (DU)",l:"North Campus, New Delhi",r:"delhi",t:"2",na:"A+",ni:"Top 10 Commerce",w:"https://www.srcc.edu",img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=200&q=80",c:[
+{n:"B.Com (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 Commerce 95%+ (cutoff), CUET",f:"₹14,000/yr",ex:"CUET UG"},
+{n:"B.A. (Hons) Economics",lv:"ug",d:"3 Yrs",e:"10+2 any 95%+, CUET",f:"₹14,000/yr",ex:"CUET UG"},
+{n:"M.Com",lv:"pg",d:"2 Yrs",e:"B.Com 55%+, CUET PG",f:"₹10,000/yr",ex:"CUET PG"},
+]},
+{id:13,n:"Lady Shri Ram College",f:"Lady Shri Ram College for Women (DU)",l:"Lajpat Nagar, New Delhi",r:"delhi",t:"2",na:"A+",ni:"Top 20 College",w:"https://www.lsr.edu.in",img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 92%+, CUET (Women only)",f:"₹14,000/yr",ex:"CUET UG"},
+{n:"B.Com (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 Commerce 92%+, CUET",f:"₹14,000/yr",ex:"CUET UG"},
+{n:"B.El.Ed",lv:"ug",d:"4 Yrs",e:"10+2 any 55%+, CUET",f:"₹18,000/yr",ex:"CUET UG"},
+]},
+{id:14,n:"St. Stephen's College",f:"St. Stephen's College (DU)",l:"University Enclave, New Delhi",r:"delhi",t:"2",na:"A+",ni:"Top 5 College",w:"https://www.ststephens.edu",img:"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 92%+, CUET + Interview",f:"₹12,000/yr",ex:"CUET UG + Interview"},
+{n:"B.Sc (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 PCM/PCB 92%+, CUET",f:"₹12,000/yr",ex:"CUET UG + Interview"},
+{n:"M.A.",lv:"pg",d:"2 Yrs",e:"BA 55%+, CUET PG",f:"₹10,000/yr",ex:"CUET PG"},
+]},
+{id:15,n:"Miranda House",f:"Miranda House (DU)",l:"North Campus, New Delhi",r:"delhi",t:"2",na:"A++",ni:"Top 3 College",w:"https://mirandahouse.ac.in",img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 90%+, CUET (Women only)",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.Sc (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 PCM/PCB 90%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"M.A. / M.Sc",lv:"pg",d:"2 Yrs",e:"Bachelor's 55%+, CUET PG",f:"₹10,000/yr",ex:"CUET PG"},
+]},
+{id:16,n:"NLU Delhi",f:"NLU Delhi – National Law University",l:"Dwarka Sector 14, New Delhi",r:"delhi",t:"2",na:"A",ni:"#2 Law",w:"https://www.nludelhi.ac.in",img:"https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=200&q=80",c:[
+{n:"B.A. LLB (Hons)",lv:"ug",d:"5 Yrs",e:"10+2 any 45%+, CLAT rank",f:"₹2.24 L/yr",ex:"CLAT"},
+{n:"LLM",lv:"pg",d:"1 Yr",e:"LLB 55%+",f:"₹2 L/yr",ex:"CLAT PG / AILET"},
+{n:"Ph.D (Law)",lv:"phd",d:"3–5 Yrs",e:"LLM 55%+",f:"₹1 L/yr",ex:"Interview"},
+]},
+{id:17,n:"NIFT Delhi",f:"NIFT Delhi – National Institute of Fashion Technology",l:"Hauz Khas, New Delhi",r:"delhi",t:"2",na:"A",ni:"#1 Design",w:"https://www.nift.ac.in/delhi",img:"https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=200&q=80",c:[
+{n:"B.Des (Fashion Design)",lv:"ug",d:"4 Yrs",e:"10+2 any 50%+, NIFT Entrance",f:"₹2.25 L/yr",ex:"NIFT Entrance"},
+{n:"B.FTech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 50%+, NIFT Entrance",f:"₹2.25 L/yr",ex:"NIFT Entrance"},
+{n:"M.Des",lv:"pg",d:"2 Yrs",e:"B.Des/relevant 50%+",f:"₹2.5 L/yr",ex:"NIFT Entrance"},
+{n:"MFM",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, NIFT Entrance",f:"₹2.5 L/yr",ex:"NIFT Entrance"},
+]},
+{id:18,n:"IIMC Delhi",f:"IIMC – Indian Institute of Mass Communication",l:"Aruna Asaf Ali Marg, New Delhi",r:"delhi",t:"2",na:"—",ni:"#1 Mass Comm",w:"https://www.iimc.nic.in",img:"https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=200&q=80",c:[
+{n:"PG Diploma Journalism",lv:"pg",d:"1 Yr",e:"Graduation any 50%+",f:"₹2.25 L/yr",ex:"IIMC Entrance"},
+{n:"PG Diploma Radio/TV/New Media",lv:"pg",d:"1 Yr",e:"Graduation any 50%+",f:"₹2.25 L/yr",ex:"IIMC Entrance"},
+{n:"PG Diploma Advertising & PR",lv:"pg",d:"1 Yr",e:"Graduation any 50%+",f:"₹2.25 L/yr",ex:"IIMC Entrance"},
+]},
+{id:19,n:"GGSIPU",f:"GGSIPU – Guru Gobind Singh Indraprastha University",l:"Dwarka, New Delhi",r:"delhi",t:"private",na:"A",ni:"Top 100 Uni",w:"https://www.ipu.ac.in",img:"https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 60%+, IPU CET",f:"₹1.68 L/yr",ex:"IPU CET"},
+{n:"MBBS",lv:"ug",d:"5.5 Yrs",e:"10+2 PCB 60%+, NEET UG",f:"₹6.5 L/yr",ex:"NEET UG"},
+{n:"BBA",lv:"ug",d:"3 Yrs",e:"10+2 any 55%+",f:"₹70,000/yr",ex:"IPU CET"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 55%+, IPU CET/MAT",f:"₹1.25 L/yr",ex:"IPU CET / MAT"},
+{n:"LLB (5-yr)",lv:"ug",d:"5 Yrs",e:"10+2 any 50%+, CLAT/IPU CET",f:"₹1.2 L/yr",ex:"CLAT / IPU CET"},
+]},
+{id:20,n:"IMI Delhi",f:"International Management Institute Delhi",l:"Qutab Institutional Area, New Delhi",r:"delhi",t:"private",na:"A",ni:"Top 50 Mgmt",w:"https://www.imi.edu",img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=200&q=80",c:[
+{n:"PGDM",lv:"pg",d:"2 Yrs",e:"Graduation any 50%+, CAT/XAT/GMAT",f:"₹8.4 L/yr",ex:"CAT / XAT / GMAT"},
+{n:"PGDM (HRM)",lv:"pg",d:"2 Yrs",e:"Graduation any 50%+",f:"₹8.4 L/yr",ex:"CAT / XAT"},
+{n:"FPM (Ph.D)",lv:"phd",d:"4 Yrs",e:"Master's 55%+, CAT/GMAT",f:"Fully Funded",ex:"CAT / GMAT"},
+]},
+{id:21,n:"FORE School",f:"FORE School of Management Delhi",l:"Qutab Institutional Area, New Delhi",r:"delhi",t:"private",na:"A",ni:"Top 75 Mgmt",w:"https://www.fsm.ac.in",img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=200&q=80",c:[
+{n:"PGDM",lv:"pg",d:"2 Yrs",e:"Graduation any 50%+, CAT/XAT/MAT",f:"₹6.5 L/yr",ex:"CAT / XAT / MAT"},
+{n:"PGDM (IBM)",lv:"pg",d:"2 Yrs",e:"Graduation any 50%+",f:"₹6.5 L/yr",ex:"CAT / XAT"},
+]},
+{id:22,n:"LBSIM Delhi",f:"Lal Bahadur Shastri Institute of Management",l:"Dwarka, New Delhi",r:"delhi",t:"private",na:"A",ni:"Top 75 Mgmt",w:"https://www.lbsim.ac.in",img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=200&q=80",c:[
+{n:"PGDM",lv:"pg",d:"2 Yrs",e:"Graduation any 50%+, CAT/XAT/MAT",f:"₹5.95 L/yr",ex:"CAT / XAT / MAT"},
+{n:"PGDM (IT)",lv:"pg",d:"2 Yrs",e:"Graduation 50%+",f:"₹5.95 L/yr",ex:"CAT / XAT"},
+]},
+{id:23,n:"Hansraj College",f:"Hansraj College (DU)",l:"Malka Ganj, New Delhi",r:"delhi",t:"2",na:"A+",ni:"Top 15 College",w:"https://www.hansrajcollege.ac.in",img:"https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 88%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.Sc (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 PCM/PCB 88%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.Com (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 88%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"M.Sc",lv:"pg",d:"2 Yrs",e:"BSc 55%+, CUET PG",f:"₹10,000/yr",ex:"CUET PG"},
+]},
+{id:24,n:"Ramjas College",f:"Ramjas College (DU)",l:"North Campus, New Delhi",r:"delhi",t:"2",na:"A+",ni:"Top 20 College",w:"https://www.ramjas.du.ac.in",img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 88%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.Sc (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 PCM/PCB 88%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.Com (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 88%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+]},
+{id:25,n:"Gargi College",f:"Gargi College (DU)",l:"Siri Fort Road, New Delhi",r:"delhi",t:"2",na:"A+",ni:"Top 30 College",w:"https://gargi.du.ac.in",img:"https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 88%+, CUET (Women)",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.Sc (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 PCM/PCB 88%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.Com (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 88%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+]},
+{id:26,n:"MDI Gurgaon",f:"Management Development Institute (MDI) Gurgaon",l:"Mehrauli Road, Gurgaon",r:"ncr",t:"1",na:"A+",ni:"#11 Management",w:"https://www.mdi.ac.in",img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=200&q=80",c:[
+{n:"PGPM (MBA)",lv:"pg",d:"2 Yrs",e:"Graduation any 50%+, CAT",f:"₹13.24 L/yr",ex:"CAT"},
+{n:"PGPM-HRM",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, CAT",f:"₹13.24 L/yr",ex:"CAT"},
+{n:"Executive MBA (PGP-IM)",lv:"pg",d:"1 Yr",e:"Graduation + 5 yrs exp, GMAT/CAT",f:"₹22 L total",ex:"GMAT / CAT"},
+{n:"FPM (Ph.D)",lv:"phd",d:"4 Yrs",e:"Master's 55%+",f:"Funded + Stipend",ex:"CAT + Interview"},
+]},
+{id:27,n:"Amity University Noida",f:"Amity University Noida",l:"Sector 125, Noida, UP",r:"ncr",t:"2",na:"A+",ni:"Top 100",w:"https://www.amity.edu",img:"https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 60%+",f:"₹2.6 L/yr",ex:"Amity JEE / JEE Main"},
+{n:"BBA",lv:"ug",d:"3 Yrs",e:"10+2 any 55%+",f:"₹1.85 L/yr",ex:"Amity Written Test"},
+{n:"BCA",lv:"ug",d:"3 Yrs",e:"10+2 Maths 55%+",f:"₹1.85 L/yr",ex:"Amity Written Test"},
+{n:"LLB (5-yr)",lv:"ug",d:"5 Yrs",e:"10+2 any 50%+",f:"₹2.1 L/yr",ex:"CLAT / Amity Test"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 55%+, CAT/MAT",f:"₹3.5 L/yr",ex:"CAT / Amity Test"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech 60%+, GATE",f:"₹2.6 L/yr",ex:"GATE / Amity Test"},
+{n:"MCA",lv:"pg",d:"2 Yrs",e:"BCA/BSc CS 55%+",f:"₹2.1 L/yr",ex:"Amity Test"},
+{n:"Ph.D",lv:"phd",d:"3–5 Yrs",e:"Master's 55%+",f:"₹1.5 L/yr",ex:"Amity Entrance + Interview"},
+]},
+{id:28,n:"JIIT Noida",f:"Jaypee Institute of IT Noida (JIIT)",l:"Sector 62, Noida, UP",r:"ncr",t:"2",na:"A",ni:"Top 100 Engg",w:"https://www.jiit.ac.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 60%+, JEE Main",f:"₹2.04 L/yr",ex:"JEE Main"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech + GATE",f:"₹1.5 L/yr",ex:"GATE"},
+{n:"Ph.D",lv:"phd",d:"3–5 Yrs",e:"M.Tech + GATE/UGC-NET",f:"₹80,000/yr",ex:"JIIT PGET"},
+]},
+{id:29,n:"Sharda University",f:"Sharda University Greater Noida",l:"Knowledge Park III, Greater Noida",r:"ncr",t:"2",na:"A+",ni:"Top 150",w:"https://www.sharda.ac.in",img:"https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 60%+",f:"₹1.8 L/yr",ex:"JEE Main / Sharda SAT"},
+{n:"MBBS",lv:"ug",d:"5.5 Yrs",e:"10+2 PCB 60%+, NEET UG",f:"₹12 L/yr",ex:"NEET UG"},
+{n:"LLB (3-yr)",lv:"ug",d:"3 Yrs",e:"Graduation 45%+",f:"₹1.15 L/yr",ex:"CLAT / SLAT"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 55%+, CAT/MAT",f:"₹2.4 L/yr",ex:"CAT / Sharda SAT"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech 60%+, GATE",f:"₹1.8 L/yr",ex:"GATE / Sharda SAT"},
+]},
+{id:30,n:"Bennett University",f:"Bennett University Greater Noida",l:"Greater Noida, UP",r:"ncr",t:"2",na:"A",ni:"Top 200",w:"https://www.bennett.edu.in",img:"https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 60%+, JEE Main",f:"₹2.5 L/yr",ex:"JEE Main / Bennett Entrance"},
+{n:"BBA",lv:"ug",d:"3 Yrs",e:"10+2 any 55%+",f:"₹1.9 L/yr",ex:"Bennett Entrance"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 55%+, CAT/MAT",f:"₹3.2 L/yr",ex:"CAT / MAT"},
+]},
+{id:31,n:"IMT Ghaziabad",f:"IMT Ghaziabad – Institute of Management Technology",l:"Raj Nagar, Ghaziabad, UP",r:"ncr",t:"2",na:"A",ni:"Top 30 Mgmt",w:"https://www.imt.edu",img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=200&q=80",c:[
+{n:"PGDM",lv:"pg",d:"2 Yrs",e:"Graduation any 50%+, CAT/XAT/GMAT",f:"₹8.75 L/yr",ex:"CAT / XAT / GMAT"},
+{n:"Executive PGDM",lv:"pg",d:"1 Yr",e:"Graduation + 5 yrs exp",f:"₹14 L total",ex:"GMAT / CAT"},
+{n:"FPM (Ph.D)",lv:"phd",d:"4 Yrs",e:"Master's 55%+",f:"Funded",ex:"CAT + Interview"},
+]},
+{id:32,n:"O.P. Jindal Global Uni",f:"O.P. Jindal Global University Sonipat",l:"Sonipat, Haryana (NCR)",r:"ncr",t:"2",na:"A+",ni:"#5 Law",w:"https://jgu.edu.in",img:"https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=200&q=80",c:[
+{n:"BA LLB (Hons)",lv:"ug",d:"5 Yrs",e:"10+2 any 50%+, JSAT/CLAT",f:"₹3.4 L/yr",ex:"JSAT / CLAT"},
+{n:"BBA LLB (Hons)",lv:"ug",d:"5 Yrs",e:"10+2 any 50%+",f:"₹3.4 L/yr",ex:"JSAT / CLAT"},
+{n:"MBA (JBS)",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, CAT/GMAT",f:"₹7.29 L/yr",ex:"CAT / GMAT"},
+{n:"LLM",lv:"pg",d:"1 Yr",e:"LLB 55%+",f:"₹2.5 L/yr",ex:"JSAT"},
+]},
+{id:33,n:"BIMTECH",f:"Birla Institute of Management Technology Greater Noida",l:"Greater Noida, UP",r:"ncr",t:"2",na:"A",ni:"Top 50 Mgmt",w:"https://www.bimtech.ac.in",img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=200&q=80",c:[
+{n:"PGDM",lv:"pg",d:"2 Yrs",e:"Graduation any 50%+, CAT/XAT/MAT",f:"₹8.5 L/yr",ex:"CAT / XAT / MAT"},
+{n:"PGDM (Insurance Biz)",lv:"pg",d:"2 Yrs",e:"Graduation 50%+",f:"₹8.5 L/yr",ex:"CAT / XAT"},
+{n:"PGDM (Retail Mgmt)",lv:"pg",d:"2 Yrs",e:"Graduation 50%+",f:"₹8.5 L/yr",ex:"CAT / XAT"},
+]},
+{id:34,n:"GLA University",f:"GLA University Mathura",l:"Mathura, Uttar Pradesh",r:"ncr",t:"2",na:"A",ni:"Top 200",w:"https://www.gla.ac.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 50%+, JEE Main/UPCET",f:"₹1.45 L/yr",ex:"JEE Main / UPCET"},
+{n:"BBA",lv:"ug",d:"3 Yrs",e:"10+2 any 50%+",f:"₹80,000/yr",ex:"GLA Entrance"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, CAT/MAT",f:"₹1.5 L/yr",ex:"CAT / MAT"},
+]},
+{id:35,n:"Galgotias University",f:"Galgotias University Greater Noida",l:"Greater Noida, UP",r:"ncr",t:"private",na:"A",ni:"",w:"https://galgotiasuniversity.edu.in",img:"https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 50%+, JEE Main",f:"₹1.7 L/yr",ex:"JEE Main / CUET"},
+{n:"BBA / BCA",lv:"ug",d:"3 Yrs",e:"10+2 any 50%+",f:"₹1.2 L/yr",ex:"Written Test"},
+{n:"LLB (5-yr)",lv:"ug",d:"5 Yrs",e:"10+2 any 50%+",f:"₹1.5 L/yr",ex:"CLAT"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, CAT/MAT",f:"₹2 L/yr",ex:"CAT / MAT"},
+]},
+{id:36,n:"IMS Ghaziabad",f:"IMS Ghaziabad – Institute of Management Studies",l:"Ghaziabad, UP",r:"ncr",t:"private",na:"A",ni:"Top 100 Mgmt",w:"https://www.imsghaziabad.ac.in",img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=200&q=80",c:[
+{n:"PGDM",lv:"pg",d:"2 Yrs",e:"Graduation any 50%+, CAT/XAT/MAT",f:"₹7.5 L total",ex:"CAT / XAT / MAT"},
+{n:"BBA",lv:"ug",d:"3 Yrs",e:"10+2 any 50%+",f:"₹1.9 L/yr",ex:"IMS Entrance"},
+]},
+{id:37,n:"Manav Rachna University",f:"Manav Rachna University Faridabad",l:"Faridabad, Haryana (NCR)",r:"ncr",t:"private",na:"A+",ni:"",w:"https://manavrachna.edu.in/university",img:"https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 50%+, JEE Main",f:"₹2.01 L/yr",ex:"JEE Main / MRU Entrance"},
+{n:"BBA",lv:"ug",d:"3 Yrs",e:"10+2 any 50%+",f:"₹1.5 L/yr",ex:"Written Test"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, CAT/MAT",f:"₹2.2 L/yr",ex:"CAT / MAT"},
+]},
+{id:38,n:"Lovely Professional Uni",f:"Lovely Professional University (LPU) Phagwara",l:"Phagwara, Punjab",r:"ncr",t:"private",na:"A+",ni:"Top 50",w:"https://www.lpu.in",img:"https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 60%+, JEE Main/LPUNEST",f:"₹1.8 L/yr",ex:"JEE Main / LPUNEST"},
+{n:"BBA / BCA",lv:"ug",d:"3 Yrs",e:"10+2 any 55%+",f:"₹1.4 L/yr",ex:"LPUNEST"},
+{n:"LLB (5-yr)",lv:"ug",d:"5 Yrs",e:"10+2 any 50%+",f:"₹1.6 L/yr",ex:"CLAT / LPUNEST"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 55%+, CAT/MAT",f:"₹2.5 L/yr",ex:"CAT / LPUNEST"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech 60%+, GATE",f:"₹1.8 L/yr",ex:"GATE / LPUNEST"},
+{n:"B.Des",lv:"ug",d:"4 Yrs",e:"10+2 any 50%+",f:"₹1.8 L/yr",ex:"Aptitude Test"},
+{n:"MBBS",lv:"ug",d:"5.5 Yrs",e:"10+2 PCB 60%+, NEET UG",f:"₹11 L/yr",ex:"NEET UG"},
+]},
+{id:39,n:"GL Bajaj Institute",f:"GL Bajaj Institute of Technology & Management",l:"Greater Noida, UP",r:"ncr",t:"private",na:"B+",ni:"",w:"https://glbajaj.org",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, JEE Main/UPCET",f:"₹80,000/yr",ex:"JEE Main / UPCET"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 45%+, CAT/MAT/CMAT",f:"₹95,000/yr",ex:"CAT / MAT / CMAT"},
+]},
+{id:40,n:"Lingaya's Vidyapeeth",f:"Lingaya's Vidyapeeth Faridabad",l:"Faridabad, Haryana",r:"ncr",t:"private",na:"A",ni:"",w:"https://www.lingayasvidyapeeth.edu.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, JEE Main",f:"₹2.01 L/yr",ex:"JEE Main / Written Test"},
+{n:"BBA",lv:"ug",d:"3 Yrs",e:"10+2 any 45%+",f:"₹1.2 L/yr",ex:"Written Test"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 45%+, MAT",f:"₹1.75 L/yr",ex:"MAT / CMAT"},
+]},
+{id:41,n:"IIT Kanpur",f:"IIT Kanpur – Indian Institute of Technology",l:"Kanpur, Uttar Pradesh",r:"up",t:"1",na:"A++",ni:"#4 Overall",w:"https://www.iitk.ac.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM, JEE Advanced",f:"₹2.24 L/yr",ex:"JEE Advanced"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech + GATE",f:"₹17,500/yr",ex:"GATE"},
+{n:"M.Sc",lv:"pg",d:"2 Yrs",e:"BSc 60%+, IIT JAM",f:"₹17,500/yr",ex:"IIT JAM"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 60%+, CAT",f:"₹6.72 L total",ex:"CAT"},
+{n:"M.Des",lv:"pg",d:"2 Yrs",e:"Degree in Design/Engg + CEED",f:"₹1.78 L/yr",ex:"CEED"},
+{n:"Ph.D",lv:"phd",d:"3–6 Yrs",e:"M.Tech/MSc + GATE/UGC-NET",f:"₹17,500/yr",ex:"GATE + Interview"},
+]},
+{id:42,n:"IIT (BHU) Varanasi",f:"IIT (BHU) Varanasi – Indian Institute of Technology",l:"Varanasi, Uttar Pradesh",r:"up",t:"1",na:"A",ni:"Top 10 Engg",w:"https://iitbhu.ac.in",img:"https://images.unsplash.com/photo-1527269534026-c86f4009eace?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM, JEE Advanced",f:"₹2.3 L/yr",ex:"JEE Advanced"},
+{n:"Dual Degree B.Tech+M.Tech",lv:"ug",d:"5 Yrs",e:"10+2 PCM, JEE Advanced",f:"₹2.3 L/yr",ex:"JEE Advanced"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech + GATE",f:"₹20,000/yr",ex:"GATE"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 60%+, CAT/MAT",f:"₹1.5 L/yr",ex:"CAT / MAT"},
+{n:"Ph.D",lv:"phd",d:"3–6 Yrs",e:"Master's + GATE/UGC-NET",f:"₹20,000/yr",ex:"GATE + Interview"},
+]},
+{id:43,n:"BHU Varanasi",f:"Banaras Hindu University (BHU)",l:"Varanasi, Uttar Pradesh",r:"up",t:"1",na:"A",ni:"#5 University",w:"https://www.bhu.ac.in",img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 50%+, CUET UG",f:"₹2,200–5,000/yr",ex:"CUET UG"},
+{n:"B.Sc (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 PCM/PCB 50%+",f:"₹2,200–5,000/yr",ex:"CUET UG"},
+{n:"B.Com (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 Commerce 50%+",f:"₹2,200–5,000/yr",ex:"CUET UG"},
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 60%+, JEE Main",f:"₹1.05 L/yr",ex:"JEE Main"},
+{n:"MBBS",lv:"ug",d:"5.5 Yrs",e:"10+2 PCB 60%+, NEET UG",f:"₹56,000/yr",ex:"NEET UG"},
+{n:"LLB (5-yr)",lv:"ug",d:"5 Yrs",e:"10+2 any 50%+",f:"₹4,500/yr",ex:"CUET UG"},
+{n:"M.A.",lv:"pg",d:"2 Yrs",e:"Bachelor's 50%+, CUET PG",f:"₹2,500–8,000/yr",ex:"CUET PG"},
+{n:"M.Sc",lv:"pg",d:"2 Yrs",e:"BSc 50%+, CUET PG",f:"₹2,500–8,000/yr",ex:"CUET PG"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 55%+, CAT/CUET",f:"₹12,000/yr",ex:"CAT / CUET PG"},
+{n:"Ph.D",lv:"phd",d:"3–5 Yrs",e:"Master's 55%+, UGC-NET",f:"₹5,000–10,000/yr",ex:"CUET PhD + Interview"},
+]},
+{id:44,n:"AMU Aligarh",f:"Aligarh Muslim University (AMU)",l:"Aligarh, Uttar Pradesh",r:"up",t:"1",na:"A+",ni:"#14 University",w:"https://www.amu.ac.in",img:"https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 45%+, AMU Entrance",f:"₹2,000–8,000/yr",ex:"AMU Entrance"},
+{n:"B.Sc (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 PCM/PCB 45%+",f:"₹2,000–8,000/yr",ex:"AMU Entrance"},
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 60%+, JEE Main",f:"₹22,000/yr",ex:"JEE Main / AMU Entrance"},
+{n:"MBBS",lv:"ug",d:"5.5 Yrs",e:"10+2 PCB 60%+, NEET UG",f:"₹25,000/yr",ex:"NEET UG"},
+{n:"LLB (3-yr)",lv:"ug",d:"3 Yrs",e:"Graduation 45%+",f:"₹4,000/yr",ex:"AMU Entrance"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 55%+, CAT/AMU",f:"₹23,200/yr",ex:"CAT / AMU Entrance"},
+{n:"M.A.",lv:"pg",d:"2 Yrs",e:"Bachelor's 50%+",f:"₹4,000–10,000/yr",ex:"AMU / CUET PG"},
+{n:"Ph.D",lv:"phd",d:"3–5 Yrs",e:"Master's 55%+",f:"₹6,600/yr",ex:"AMU Entrance + Interview"},
+]},
+{id:45,n:"IIM Lucknow",f:"IIM Lucknow – Indian Institute of Management",l:"Prabandh Nagar, Lucknow, UP",r:"up",t:"1",na:"A++",ni:"#7 Management",w:"https://www.iiml.ac.in",img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=200&q=80",c:[
+{n:"MBA (PGP)",lv:"pg",d:"2 Yrs",e:"Graduation any 50%+, CAT",f:"₹11.68 L/yr",ex:"CAT"},
+{n:"MBA Agribusiness",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, CAT/GATE",f:"₹9.5 L/yr",ex:"CAT / GATE"},
+{n:"Executive MBA (ePGP)",lv:"pg",d:"1 Yr",e:"Graduation + 5 yrs exp, GMAT",f:"₹19.5 L total",ex:"GMAT / CAT"},
+{n:"Ph.D (FPM)",lv:"phd",d:"4–5 Yrs",e:"Master's 60%+, CAT",f:"Fully Funded",ex:"CAT + Interview"},
+]},
+{id:46,n:"MNNIT Allahabad",f:"MNNIT Allahabad – Motilal Nehru NIT",l:"Prayagraj, Uttar Pradesh",r:"up",t:"1",na:"A+",ni:"Top 50 Engg",w:"https://www.mnnit.ac.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 60%+, JEE Main",f:"₹1.57 L/yr",ex:"JEE Main"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech + GATE",f:"₹1.57 L/yr",ex:"GATE"},
+{n:"M.Sc",lv:"pg",d:"2 Yrs",e:"BSc 60%+, IIT JAM",f:"₹1.26 L total",ex:"IIT JAM / CUET PG"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 60%+, CAT/MAT",f:"₹90,000/yr",ex:"CAT / MAT"},
+{n:"Ph.D",lv:"phd",d:"3–5 Yrs",e:"M.Tech/MSc + GATE/UGC-NET",f:"₹50,000/yr",ex:"GATE + Interview"},
+]},
+{id:47,n:"IIIT Allahabad",f:"IIIT Allahabad – Indian Institute of IT",l:"Prayagraj, Uttar Pradesh",r:"up",t:"1",na:"A",ni:"Top 75 Engg",w:"https://www.iiita.ac.in",img:"https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 60%+, JEE Main",f:"₹1.99 L/yr",ex:"JEE Main"},
+{n:"Dual Degree B.Tech+MBA",lv:"ug",d:"5 Yrs",e:"10+2 PCM 60%+, JEE Main",f:"₹1.99 L/yr",ex:"JEE Main"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech + GATE",f:"₹1.72 L/yr",ex:"GATE"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 55%+, CAT/MAT",f:"₹1.72 L/yr",ex:"CAT / MAT"},
+{n:"Ph.D",lv:"phd",d:"3–5 Yrs",e:"M.Tech + GATE/UGC-NET",f:"₹60,000/yr",ex:"GATE + Interview"},
+]},
+{id:48,n:"KGMU Lucknow",f:"KGMU – King George's Medical University",l:"Shahmeena Road, Lucknow, UP",r:"up",t:"1",na:"A",ni:"Top 10 Medical",w:"https://kgmu.org",img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=200&q=80",c:[
+{n:"MBBS",lv:"ug",d:"5.5 Yrs",e:"10+2 PCB 60%+, NEET UG",f:"₹45,000/yr",ex:"NEET UG"},
+{n:"BDS",lv:"ug",d:"5 Yrs",e:"10+2 PCB 50%+, NEET UG",f:"₹50,000/yr",ex:"NEET UG"},
+{n:"B.Sc Nursing",lv:"ug",d:"4 Yrs",e:"10+2 PCB 45%+",f:"₹25,000/yr",ex:"State Entrance"},
+{n:"MD / MS",lv:"pg",d:"3 Yrs",e:"MBBS + NEET PG",f:"₹1 L/yr",ex:"NEET PG"},
+{n:"DM / M.Ch",lv:"pg",d:"3 Yrs",e:"MD/MS + NEET SS",f:"₹1 L/yr",ex:"NEET SS"},
+]},
+{id:49,n:"SGPGIMS Lucknow",f:"SGPGIMS – Sanjay Gandhi PGI Medical Sciences",l:"Raibareli Road, Lucknow, UP",r:"up",t:"1",na:"A+",ni:"Top 5 Medical",w:"https://www.sgpgi.ac.in",img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=200&q=80",c:[
+{n:"MD / MS",lv:"pg",d:"3 Yrs",e:"MBBS + INI-CET",f:"₹31,000/yr",ex:"INI-CET"},
+{n:"DM / M.Ch",lv:"pg",d:"3 Yrs",e:"MD/MS + NEET SS",f:"₹31,000/yr",ex:"NEET SS"},
+{n:"M.Sc Medical Allied",lv:"pg",d:"2 Yrs",e:"BSc relevant + SGPGI Entrance",f:"₹25,000/yr",ex:"SGPGI Entrance"},
+{n:"Ph.D",lv:"phd",d:"3–5 Yrs",e:"MD/MSc + UGC-NET",f:"₹20,000/yr",ex:"Interview"},
+]},
+{id:50,n:"HBTU Kanpur",f:"HBTU Kanpur – Harcourt Butler Technical University",l:"Nawabganj, Kanpur, UP",r:"up",t:"1",na:"A",ni:"Top 100 Engg",w:"https://www.hbtu.ac.in",img:"https://images.unsplash.com/photo-1527269534026-c86f4009eace?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 55%+, JEE Main",f:"₹1.5 L/yr",ex:"JEE Main"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech + GATE",f:"₹87,500/yr",ex:"GATE"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, CAT/MAT",f:"₹90,000/yr",ex:"CAT / MAT"},
+{n:"Ph.D",lv:"phd",d:"3–5 Yrs",e:"M.Tech + GATE",f:"₹50,000/yr",ex:"GATE + Interview"},
+]},
+{id:51,n:"AIIMS Gorakhpur",f:"AIIMS Gorakhpur – All India Institute of Medical Sciences",l:"Gorakhpur, Uttar Pradesh",r:"up",t:"1",na:"—",ni:"Top 10 Medical",w:"https://aimsgorakhpur.edu.in",img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=200&q=80",c:[
+{n:"MBBS",lv:"ug",d:"5.5 Yrs",e:"10+2 PCB 60%+, NEET UG",f:"₹1,628/yr",ex:"NEET UG"},
+{n:"B.Sc Nursing",lv:"ug",d:"4 Yrs",e:"10+2 PCB 55%+",f:"₹1,400/yr",ex:"AIIMS Nursing Exam"},
+{n:"MD / MS",lv:"pg",d:"3 Yrs",e:"MBBS + INI-CET",f:"₹3,060/yr",ex:"INI-CET"},
+]},
+{id:52,n:"Lucknow University",f:"University of Lucknow",l:"University Road, Lucknow, UP",r:"up",t:"2",na:"A",ni:"Top 50 University",w:"https://www.lkouniv.ac.in",img:"https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 45%+, CUET UG",f:"₹5,000–10,000/yr",ex:"CUET UG"},
+{n:"B.Com (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 Commerce 45%+",f:"₹5,000–10,000/yr",ex:"CUET UG"},
+{n:"LLB (3-yr)",lv:"ug",d:"3 Yrs",e:"Graduation any 45%+",f:"₹8,000/yr",ex:"LU Entrance"},
+{n:"LLB (5-yr)",lv:"ug",d:"5 Yrs",e:"10+2 any 45%+",f:"₹10,000/yr",ex:"LU Entrance"},
+{n:"M.A.",lv:"pg",d:"2 Yrs",e:"Bachelor's 45%+",f:"₹5,000–8,000/yr",ex:"CUET PG"},
+{n:"M.Sc",lv:"pg",d:"2 Yrs",e:"BSc 50%+",f:"₹6,000–10,000/yr",ex:"CUET PG"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, CAT/MAT",f:"₹38,000/yr",ex:"CAT / MAT"},
+]},
+{id:53,n:"Allahabad University",f:"University of Allahabad",l:"Prayagraj, Uttar Pradesh",r:"up",t:"2",na:"A",ni:"Top 30 University",w:"https://www.allduniv.ac.in",img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 50%+, CUET UG",f:"₹4,000–8,000/yr",ex:"CUET UG"},
+{n:"B.Sc (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 PCM/PCB 50%+",f:"₹4,000–8,000/yr",ex:"CUET UG"},
+{n:"LLB (5-yr)",lv:"ug",d:"5 Yrs",e:"10+2 any 45%+",f:"₹4,000/yr",ex:"AU Entrance"},
+{n:"M.A.",lv:"pg",d:"2 Yrs",e:"Bachelor's 50%+",f:"₹3,000–6,000/yr",ex:"CUET PG"},
+{n:"M.Sc",lv:"pg",d:"2 Yrs",e:"BSc 50%+",f:"₹3,000–6,000/yr",ex:"CUET PG"},
+]},
+{id:54,n:"RMLNLU Lucknow",f:"RMLNLU – Dr. Ram Manohar Lohia NLU",l:"Lucknow, Uttar Pradesh",r:"up",t:"2",na:"A",ni:"Top 10 Law",w:"https://www.rmlnlu.ac.in",img:"https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=200&q=80",c:[
+{n:"B.A. LLB (Hons)",lv:"ug",d:"5 Yrs",e:"10+2 any 45%+, CLAT",f:"₹1.4 L/yr",ex:"CLAT"},
+{n:"BBA LLB (Hons)",lv:"ug",d:"5 Yrs",e:"10+2 any 45%+, CLAT",f:"₹1.4 L/yr",ex:"CLAT"},
+{n:"LLM",lv:"pg",d:"1 Yr",e:"LLB 55%+",f:"₹1 L/yr",ex:"CLAT PG"},
+{n:"Ph.D (Law)",lv:"phd",d:"3–5 Yrs",e:"LLM 55%+",f:"₹60,000/yr",ex:"Interview"},
+]},
+{id:55,n:"BBAU Lucknow",f:"BBAU – Babasaheb Bhimrao Ambedkar University",l:"Lucknow, Uttar Pradesh",r:"up",t:"2",na:"A",ni:"Top 100",w:"https://www.bbau.ac.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 60%+, JEE Main",f:"₹1.2 L/yr",ex:"JEE Main"},
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 50%+, CUET",f:"₹5,000/yr",ex:"CUET UG"},
+{n:"LLB (5-yr)",lv:"ug",d:"5 Yrs",e:"10+2 any 50%+, CLAT",f:"₹25,000/yr",ex:"CLAT"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 55%+, CAT/MAT",f:"₹50,000/yr",ex:"CAT / MAT"},
+{n:"Ph.D",lv:"phd",d:"3–5 Yrs",e:"Master's 55%+",f:"₹30,000/yr",ex:"Entrance + Interview"},
+]},
+{id:56,n:"IIIT Lucknow",f:"IIIT Lucknow – Indian Institute of IT",l:"Lucknow, Uttar Pradesh",r:"up",t:"2",na:"A",ni:"",w:"https://www.iiitl.ac.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 60%+, JEE Main",f:"₹1.75 L/yr",ex:"JEE Main"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech + GATE",f:"₹1.5 L/yr",ex:"GATE"},
+{n:"Ph.D",lv:"phd",d:"3–5 Yrs",e:"M.Tech + GATE",f:"₹60,000/yr",ex:"GATE + Interview"},
+]},
+{id:57,n:"Kanpur University",f:"Chhatrapati Shahu Ji Maharaj University Kanpur",l:"Kanpur, Uttar Pradesh",r:"up",t:"2",na:"B+",ni:"",w:"https://www.kanpuruniversity.org",img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=200&q=80",c:[
+{n:"B.A. / B.Sc / B.Com",lv:"ug",d:"3 Yrs",e:"10+2 any 40%+",f:"₹3,500–6,000/yr",ex:"Merit"},
+{n:"LLB (3-yr)",lv:"ug",d:"3 Yrs",e:"Graduation 45%+",f:"₹5,000/yr",ex:"Merit"},
+{n:"M.A.",lv:"pg",d:"2 Yrs",e:"Bachelor's 45%+",f:"₹4,000–7,000/yr",ex:"Entrance"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, MAT/CMAT",f:"₹40,000/yr",ex:"MAT / CMAT"},
+]},
+{id:58,n:"DDU Gorakhpur",f:"Deen Dayal Upadhyaya Gorakhpur University",l:"Gorakhpur, Uttar Pradesh",r:"up",t:"2",na:"A",ni:"",w:"https://www.ddugu.ac.in",img:"https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 40%+",f:"₹3,000–6,000/yr",ex:"Merit"},
+{n:"LLB (3-yr)",lv:"ug",d:"3 Yrs",e:"Graduation 45%+",f:"₹5,000/yr",ex:"State Level"},
+{n:"M.A.",lv:"pg",d:"2 Yrs",e:"Bachelor's 45%+",f:"₹3,000–7,000/yr",ex:"Entrance"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, MAT/CMAT",f:"₹40,000/yr",ex:"MAT / CMAT"},
+]},
+{id:59,n:"Agra University",f:"Dr. B.R. Ambedkar University Agra (DBRAU)",l:"Agra, Uttar Pradesh",r:"up",t:"2",na:"B+",ni:"",w:"https://www.dbrau.ac.in",img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 40%+",f:"₹3,000–5,000/yr",ex:"Merit"},
+{n:"LLB (3-yr)",lv:"ug",d:"3 Yrs",e:"Graduation 45%+",f:"₹5,000/yr",ex:"Merit"},
+{n:"LLB (5-yr)",lv:"ug",d:"5 Yrs",e:"10+2 any 45%+",f:"₹6,000/yr",ex:"Merit"},
+{n:"M.A.",lv:"pg",d:"2 Yrs",e:"Bachelor's 45%+",f:"₹4,000–8,000/yr",ex:"Entrance"},
+]},
+{id:60,n:"Bundelkhand University",f:"Bundelkhand University Jhansi",l:"Jhansi, Uttar Pradesh",r:"up",t:"2",na:"B",ni:"",w:"https://www.bujhansi.ac.in",img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 40%+",f:"₹3,000–5,000/yr",ex:"Merit"},
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, UPCET",f:"₹65,000/yr",ex:"UPCET / JEE Main"},
+{n:"M.A.",lv:"pg",d:"2 Yrs",e:"Bachelor's 45%+",f:"₹3,000–6,000/yr",ex:"Entrance"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 45%+, MAT/CMAT",f:"₹35,000/yr",ex:"MAT / CMAT"},
+]},
+{id:61,n:"Rohilkhand University",f:"MJP Rohilkhand University Bareilly",l:"Bareilly, Uttar Pradesh",r:"up",t:"2",na:"B+",ni:"",w:"https://www.mjpru.ac.in",img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 40%+",f:"₹3,000–5,000/yr",ex:"Merit"},
+{n:"LLB (3-yr)",lv:"ug",d:"3 Yrs",e:"Graduation 45%+",f:"₹5,000/yr",ex:"Merit"},
+{n:"M.A.",lv:"pg",d:"2 Yrs",e:"Bachelor's 45%+",f:"₹4,000–7,000/yr",ex:"Entrance"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+",f:"₹35,000/yr",ex:"MAT / CMAT"},
+]},
+{id:62,n:"KNIT Sultanpur",f:"Kamla Nehru Institute of Technology (KNIT)",l:"Sultanpur, Uttar Pradesh",r:"up",t:"2",na:"A",ni:"",w:"https://knit.ac.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, JEE Main/UPCET",f:"₹1.1 L/yr",ex:"JEE Main / UPCET"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech + GATE",f:"₹80,000/yr",ex:"GATE"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, MAT/CMAT",f:"₹70,000/yr",ex:"MAT / CMAT"},
+]},
+{id:63,n:"MMMUT Gorakhpur",f:"Madan Mohan Malaviya University of Technology",l:"Gorakhpur, Uttar Pradesh",r:"up",t:"2",na:"B+",ni:"",w:"https://www.mmmut.ac.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, JEE Main",f:"₹1.2 L/yr",ex:"JEE Main / UPCET"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech + GATE",f:"₹75,000/yr",ex:"GATE"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, MAT/CMAT",f:"₹80,000/yr",ex:"MAT / CMAT"},
+]},
+{id:64,n:"AKTU Lucknow",f:"AKTU – Dr. APJ Abdul Kalam Technical University",l:"Lucknow, Uttar Pradesh",r:"up",t:"2",na:"A",ni:"Top 100",w:"https://www.aktu.ac.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, JEE Main/UPCET",f:"₹80,000–1.5 L/yr",ex:"JEE Main / UPCET"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, CAT/MAT/CMAT",f:"₹70,000–1.2 L/yr",ex:"CAT / MAT / CMAT"},
+{n:"MCA",lv:"pg",d:"2 Yrs",e:"BCA/BSc CS 50%+",f:"₹60,000/yr",ex:"UPCET"},
+]},
+{id:65,n:"Dayalbagh Edu. Institute",f:"Dayalbagh Educational Institute Agra (Deemed)",l:"Agra, Uttar Pradesh",r:"up",t:"2",na:"A",ni:"",w:"https://www.dei.ac.in",img:"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 60%+, DEI Entrance",f:"₹25,000/yr",ex:"DEI Entrance"},
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 45%+",f:"₹15,000/yr",ex:"DEI Entrance"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech + GATE",f:"₹20,000/yr",ex:"GATE / DEI Test"},
+{n:"M.Sc",lv:"pg",d:"2 Yrs",e:"BSc 50%+",f:"₹15,000/yr",ex:"DEI Test"},
+]},
+{id:66,n:"Kashi Vidyapith",f:"Mahatma Gandhi Kashi Vidyapith University",l:"Varanasi, Uttar Pradesh",r:"up",t:"2",na:"B+",ni:"",w:"https://www.mgkvp.ac.in",img:"https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 40%+",f:"₹3,000–5,000/yr",ex:"Merit"},
+{n:"LLB (3-yr)",lv:"ug",d:"3 Yrs",e:"Graduation 45%+",f:"₹6,000/yr",ex:"Merit"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, MAT",f:"₹35,000/yr",ex:"MAT / CMAT"},
+{n:"M.A.",lv:"pg",d:"2 Yrs",e:"Bachelor's 45%+",f:"₹4,000–8,000/yr",ex:"Entrance"},
+]},
+{id:67,n:"Veer Bahadur Singh PU",f:"Veer Bahadur Singh Purvanchal University Jaunpur",l:"Jaunpur, Uttar Pradesh",r:"up",t:"2",na:"B",ni:"",w:"https://www.vbspu.ac.in",img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 40%+",f:"₹3,000–5,000/yr",ex:"Merit"},
+{n:"M.A.",lv:"pg",d:"2 Yrs",e:"Bachelor's 45%+",f:"₹3,500–6,500/yr",ex:"Entrance"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, MAT",f:"₹35,000/yr",ex:"MAT / CMAT"},
+]},
+{id:68,n:"G.B. Pant Agri. Uni",f:"G.B. Pant University of Agriculture & Technology",l:"Pantnagar, Uttarakhand",r:"up",t:"2",na:"A",ni:"Top 5 Agricultural",w:"https://www.gbpuat.ac.in",img:"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=200&q=80",c:[
+{n:"B.Sc Agriculture",lv:"ug",d:"4 Yrs",e:"10+2 PCB/PCM 50%+, GBPUAT Entrance",f:"₹38,000/yr",ex:"GBPUAT Entrance"},
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 50%+, JEE Main",f:"₹45,000/yr",ex:"JEE Main / GBPUAT"},
+{n:"M.Sc Agriculture",lv:"pg",d:"2 Yrs",e:"BSc 60%+, ICAR-AIEEA PG",f:"₹35,000/yr",ex:"ICAR AIEEA PG"},
+{n:"Ph.D",lv:"phd",d:"3–5 Yrs",e:"M.Sc 60%+, ICAR-NET",f:"₹30,000/yr",ex:"ICAR NET + Interview"},
+]},
+{id:69,n:"SHUATS Allahabad",f:"SHUATS – Sam Higginbottom University",l:"Prayagraj, Uttar Pradesh",r:"up",t:"2",na:"A",ni:"",w:"https://www.shiats.edu.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech Agriculture Engg",lv:"ug",d:"4 Yrs",e:"10+2 PCM/PCB 50%+",f:"₹80,000/yr",ex:"SHUATS Entrance"},
+{n:"B.Sc Agriculture",lv:"ug",d:"4 Yrs",e:"10+2 PCB/PCM 50%+",f:"₹70,000/yr",ex:"SHUATS Entrance"},
+{n:"MBA (Agri-Business)",lv:"pg",d:"2 Yrs",e:"Graduation 50%+",f:"₹90,000/yr",ex:"MAT / CMAT"},
+]},
+{id:70,n:"Amity Lucknow",f:"Amity University Lucknow Campus",l:"Lucknow, Uttar Pradesh",r:"up",t:"private",na:"A+",ni:"Top 100",w:"https://www.amity.edu/lucknow",img:"https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 60%+",f:"₹2.5 L/yr",ex:"Amity JEE / JEE Main"},
+{n:"BBA",lv:"ug",d:"3 Yrs",e:"10+2 any 55%+",f:"₹1.8 L/yr",ex:"Amity Written Test"},
+{n:"LLB (5-yr)",lv:"ug",d:"5 Yrs",e:"10+2 any 50%+",f:"₹2.1 L/yr",ex:"CLAT / Amity Test"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 55%+, CAT/MAT",f:"₹3.5 L/yr",ex:"CAT / Amity Test"},
+]},
+{id:71,n:"Babu Banarasi Das Uni",f:"Babu Banarasi Das University Lucknow",l:"Lucknow, Uttar Pradesh",r:"up",t:"private",na:"A",ni:"",w:"https://bbdu.ac.in",img:"https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, UPCET/JEE Main",f:"₹1.4 L/yr",ex:"JEE Main / UPCET"},
+{n:"MBBS",lv:"ug",d:"5.5 Yrs",e:"10+2 PCB 60%+, NEET UG",f:"₹11 L/yr",ex:"NEET UG"},
+{n:"BBA",lv:"ug",d:"3 Yrs",e:"10+2 any 50%+",f:"₹1 L/yr",ex:"Written Test"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, CAT/MAT",f:"₹1.5 L/yr",ex:"CAT / MAT"},
+]},
+{id:72,n:"Integral University",f:"Integral University Lucknow",l:"Lucknow, Uttar Pradesh",r:"up",t:"private",na:"A",ni:"",w:"https://www.iul.ac.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, UPCET/JEE Main",f:"₹1.2 L/yr",ex:"JEE Main / UPCET"},
+{n:"B.Pharm",lv:"ug",d:"4 Yrs",e:"10+2 PCB/PCM 45%+",f:"₹90,000/yr",ex:"UPCPAT / Merit"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, CAT/MAT",f:"₹1.25 L/yr",ex:"CAT / MAT"},
+]},
+{id:73,n:"Teerthanker Mahaveer Uni",f:"Teerthanker Mahaveer University (TMU) Moradabad",l:"Moradabad, Uttar Pradesh",r:"up",t:"private",na:"A",ni:"",w:"https://tmu.ac.in",img:"https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, JEE Main/UPCET",f:"₹1.2 L/yr",ex:"JEE Main / UPCET"},
+{n:"MBBS",lv:"ug",d:"5.5 Yrs",e:"10+2 PCB 60%+, NEET UG",f:"₹11 L/yr",ex:"NEET UG"},
+{n:"BDS",lv:"ug",d:"5 Yrs",e:"10+2 PCB 50%+, NEET UG",f:"₹5 L/yr",ex:"NEET UG"},
+{n:"LLB (5-yr)",lv:"ug",d:"5 Yrs",e:"10+2 any 50%+",f:"₹1 L/yr",ex:"CLAT / TMU Entrance"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, CAT/MAT",f:"₹1.3 L/yr",ex:"CAT / MAT"},
+]},
+{id:74,n:"Subharti University",f:"Swami Vivekanand Subharti University Meerut",l:"Meerut, Uttar Pradesh",r:"up",t:"private",na:"A",ni:"",w:"https://www.subharti.org",img:"https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=200&q=80",c:[
+{n:"MBBS",lv:"ug",d:"5.5 Yrs",e:"10+2 PCB 60%+, NEET UG",f:"₹12 L/yr",ex:"NEET UG"},
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, UPCET",f:"₹1.2 L/yr",ex:"JEE Main / UPCET"},
+{n:"LLB (5-yr)",lv:"ug",d:"5 Yrs",e:"10+2 any 50%+",f:"₹1.1 L/yr",ex:"CLAT / University Test"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, CAT/MAT",f:"₹1.3 L/yr",ex:"CAT / MAT"},
+]},
+{id:75,n:"Rama University",f:"Rama University Kanpur",l:"Mandhana, Kanpur, UP",r:"up",t:"private",na:"B+",ni:"",w:"https://www.ramauniversity.ac.in",img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=200&q=80",c:[
+{n:"MBBS",lv:"ug",d:"5.5 Yrs",e:"10+2 PCB 60%+, NEET UG",f:"₹10 L/yr",ex:"NEET UG"},
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, UPCET",f:"₹1.1 L/yr",ex:"JEE Main / UPCET"},
+{n:"BDS",lv:"ug",d:"5 Yrs",e:"10+2 PCB 50%+, NEET UG",f:"₹5 L/yr",ex:"NEET UG"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 45%+, MAT",f:"₹90,000/yr",ex:"MAT / CMAT"},
+]},
+{id:76,n:"IFTM University",f:"IFTM University Moradabad",l:"Moradabad, Uttar Pradesh",r:"up",t:"private",na:"A",ni:"",w:"https://iftmuniversity.ac.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, JEE Main/UPCET",f:"₹1.15 L/yr",ex:"JEE Main / UPCET"},
+{n:"B.Pharm",lv:"ug",d:"4 Yrs",e:"10+2 PCB/PCM 45%+",f:"₹80,000/yr",ex:"UPCPAT / Merit"},
+{n:"BBA / BCA",lv:"ug",d:"3 Yrs",e:"10+2 any 45%+",f:"₹70,000/yr",ex:"Merit"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 45%+, MAT/CMAT",f:"₹1 L/yr",ex:"MAT / CMAT"},
+]},
+{id:77,n:"IIMT University",f:"IIMT University Meerut",l:"Meerut, Uttar Pradesh",r:"up",t:"private",na:"A",ni:"",w:"https://iimtuniversity.ac.in",img:"https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, UPCET/JEE Main",f:"₹1.15 L/yr",ex:"JEE Main / UPCET"},
+{n:"MBBS",lv:"ug",d:"5.5 Yrs",e:"10+2 PCB 60%+, NEET UG",f:"₹10.5 L/yr",ex:"NEET UG"},
+{n:"BBA / BCA",lv:"ug",d:"3 Yrs",e:"10+2 any 45%+",f:"₹71,600/yr",ex:"Written Test"},
+]},
+{id:78,n:"Shri Ramswaroop Mem. Uni",f:"Shri Ramswaroop Memorial University Barabanki",l:"Barabanki, Uttar Pradesh",r:"up",t:"private",na:"A",ni:"",w:"https://www.srmu.ac.in",img:"https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, JEE Main/UPCET",f:"₹1.3 L/yr",ex:"JEE Main / UPCET"},
+{n:"BBA",lv:"ug",d:"3 Yrs",e:"10+2 any 45%+",f:"₹80,000/yr",ex:"Written Test"},
+{n:"LLB (5-yr)",lv:"ug",d:"5 Yrs",e:"10+2 any 50%+, CLAT",f:"₹1 L/yr",ex:"CLAT / University Test"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, CAT/MAT",f:"₹1.2 L/yr",ex:"CAT / MAT"},
+]},
+{id:79,n:"Invertis University",f:"Invertis University Bareilly",l:"Bareilly, Uttar Pradesh",r:"up",t:"private",na:"B+",ni:"",w:"https://invertis.org",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, UPCET/JEE Main",f:"₹1.1 L/yr",ex:"JEE Main / UPCET"},
+{n:"BBA",lv:"ug",d:"3 Yrs",e:"10+2 any 45%+",f:"₹75,000/yr",ex:"Written Test"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 45%+, MAT/CMAT",f:"₹85,000/yr",ex:"MAT / CMAT"},
+]},
+{id:80,n:"Sanskriti University",f:"Sanskriti University Mathura",l:"Mathura, Uttar Pradesh",r:"up",t:"private",na:"B",ni:"",w:"https://www.sanskriti.edu.in",img:"https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, JEE Main",f:"₹1 L/yr",ex:"JEE Main / Written Test"},
+{n:"BBA",lv:"ug",d:"3 Yrs",e:"10+2 any 45%+",f:"₹70,000/yr",ex:"Written Test"},
+{n:"LLB (5-yr)",lv:"ug",d:"5 Yrs",e:"10+2 any 45%+",f:"₹90,000/yr",ex:"CLAT / Written Test"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 45%+",f:"₹85,000/yr",ex:"MAT / CMAT"},
+]},
+{id:81,n:"Kamala Nehru College",f:"Kamala Nehru College (DU)",l:"August Kranti Marg, New Delhi",r:"delhi",t:"2",na:"A+",ni:"Top 30 College",w:"https://knc.edu.in",img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 88%+, CUET (Women)",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.Sc (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 PCM/PCB 88%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.Com (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 88%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+]},
+{id:82,n:"Sri Venkateswara College",f:"Sri Venkateswara College (DU)",l:"Dhaula Kuan, New Delhi",r:"delhi",t:"2",na:"A+",ni:"Top 20 College",w:"https://svc.ac.in",img:"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 88%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.Sc (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 PCM/PCB 88%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.Com (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 88%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+]},
+{id:83,n:"Jesus & Mary College",f:"Jesus and Mary College (DU)",l:"Chanakyapuri, New Delhi",r:"delhi",t:"2",na:"A+",ni:"Top 30 College",w:"https://jmc.ac.in",img:"https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 88%+, CUET (Women)",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.Sc (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 PCM/PCB 88%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.El.Ed",lv:"ug",d:"4 Yrs",e:"10+2 any 55%+",f:"₹18,000/yr",ex:"CUET UG"},
+]},
+{id:84,n:"IP College for Women",f:"Indraprastha College for Women (DU)",l:"Model Bagh, New Delhi",r:"delhi",t:"2",na:"A",ni:"Top 30 College",w:"https://www.ipcollege.ac.in",img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 88%+, CUET (Women)",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.Sc (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 PCM/PCB 88%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.Com (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 88%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+]},
+{id:85,n:"Maharaja Agrasen College",f:"Maharaja Agrasen College (DU)",l:"Rohini, New Delhi",r:"delhi",t:"2",na:"A+",ni:"Top 50 College",w:"https://www.mac.du.ac.in",img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 85%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.Com (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 85%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"BMS",lv:"ug",d:"3 Yrs",e:"10+2 any 85%+, CUET",f:"₹15,000/yr",ex:"CUET UG"},
+]},
+{id:86,n:"Dyal Singh College",f:"Dyal Singh College (DU)",l:"Lodi Road, New Delhi",r:"delhi",t:"2",na:"A",ni:"Top 50 College",w:"https://www.dyalsinghcollege.du.ac.in",img:"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 85%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.Sc (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 PCM/PCB 85%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.Com (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 85%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+]},
+{id:87,n:"Apeejay School of Mgmt",f:"Apeejay School of Management Delhi",l:"Dwarka, New Delhi",r:"delhi",t:"private",na:"B+",ni:"",w:"https://www.apeejay.edu/asm",img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=200&q=80",c:[
+{n:"PGDM",lv:"pg",d:"2 Yrs",e:"Graduation any 50%+, CAT/XAT/MAT",f:"₹6.5 L/yr",ex:"CAT / XAT / MAT"},
+]},
+{id:88,n:"RKGIT Ghaziabad",f:"Raj Kumar Goel Institute of Technology Ghaziabad",l:"Ghaziabad, UP",r:"ncr",t:"private",na:"B+",ni:"",w:"https://rkgit.edu.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, UPCET/JEE Main",f:"₹1.05 L/yr",ex:"JEE Main / UPCET"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 45%+, MAT/CMAT",f:"₹85,000/yr",ex:"MAT / CMAT"},
+{n:"MCA",lv:"pg",d:"2 Yrs",e:"BCA/BSc CS 50%+",f:"₹85,000/yr",ex:"UPCET"},
+]},
+{id:89,n:"K.R. Mangalam University",f:"K.R. Mangalam University Gurugram",l:"Gurugram, Haryana",r:"ncr",t:"private",na:"A",ni:"",w:"https://krmangalam.edu.in",img:"https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 50%+, JEE Main",f:"₹1.9 L/yr",ex:"JEE Main / KRM Entrance"},
+{n:"LLB (5-yr)",lv:"ug",d:"5 Yrs",e:"10+2 any 50%+",f:"₹1.5 L/yr",ex:"CLAT / Written Test"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, CAT/MAT",f:"₹2.1 L/yr",ex:"CAT / MAT"},
+{n:"BBA / BCA",lv:"ug",d:"3 Yrs",e:"10+2 any 50%+",f:"₹1.4 L/yr",ex:"Written Test"},
+]},
+{id:90,n:"MVN University",f:"MVN University Palwal Haryana",l:"Palwal, Haryana (NCR)",r:"ncr",t:"private",na:"B+",ni:"",w:"https://www.mvn.edu.in",img:"https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, JEE Main",f:"₹1.5 L/yr",ex:"JEE Main / MVN Entrance"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 45%+, MAT",f:"₹1.2 L/yr",ex:"MAT / CMAT"},
+]},
+{id:91,n:"Lloyd Law College",f:"Lloyd Law College Greater Noida",l:"Greater Noida, UP",r:"ncr",t:"private",na:"B+",ni:"",w:"https://lloydlawcollege.edu.in",img:"https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=200&q=80",c:[
+{n:"BA LLB (Hons)",lv:"ug",d:"5 Yrs",e:"10+2 any 45%+, CLAT",f:"₹1.35 L/yr",ex:"CLAT / LSAT"},
+{n:"BBA LLB",lv:"ug",d:"5 Yrs",e:"10+2 any 45%+, CLAT",f:"₹1.35 L/yr",ex:"CLAT / LSAT"},
+{n:"LLM",lv:"pg",d:"1 Yr",e:"LLB 55%+",f:"₹1.2 L/yr",ex:"CLAT PG"},
+]},
+{id:92,n:"Noida International Uni",f:"Noida International University Greater Noida",l:"Greater Noida, UP",r:"ncr",t:"private",na:"B+",ni:"",w:"https://www.niu.edu.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, JEE Main",f:"₹1.4 L/yr",ex:"JEE Main / UPCET"},
+{n:"MBBS",lv:"ug",d:"5.5 Yrs",e:"10+2 PCB 60%+, NEET UG",f:"₹9.5 L/yr",ex:"NEET UG"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 45%+, MAT/CMAT",f:"₹1.2 L/yr",ex:"MAT / CMAT"},
+]},
+{id:93,n:"SRM Inst. NCR",f:"SRM Institute of Science and Technology NCR",l:"Modinagar, Ghaziabad, UP",r:"ncr",t:"private",na:"A+",ni:"",w:"https://www.srmist.edu.in",img:"https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 55%+, JEE Main/SRMJEEE",f:"₹2.2 L/yr",ex:"JEE Main / SRMJEEE"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, CAT/MAT",f:"₹2.5 L/yr",ex:"CAT / MAT"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech 55%+, GATE",f:"₹1.9 L/yr",ex:"GATE"},
+]},
+{id:94,n:"Shri Venkateshwara Uni",f:"Shri Venkateshwara University Gajraula",l:"Gajraula, Uttar Pradesh",r:"up",t:"private",na:"B+",ni:"",w:"https://www.svu.edu.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, UPCET",f:"₹1.1 L/yr",ex:"JEE Main / UPCET"},
+{n:"MBBS",lv:"ug",d:"5.5 Yrs",e:"10+2 PCB 60%+, NEET UG",f:"₹11 L/yr",ex:"NEET UG"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 45%+, MAT",f:"₹90,000/yr",ex:"MAT / CMAT"},
+]},
+{id:95,n:"Jaipuria Noida",f:"Jaipuria Institute of Management Noida",l:"Sector 16B, Noida, UP",r:"ncr",t:"private",na:"A",ni:"Top 100 Mgmt",w:"https://www.jaipuria.ac.in",img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=200&q=80",c:[
+{n:"PGDM",lv:"pg",d:"2 Yrs",e:"Graduation any 50%+, CAT/XAT/MAT",f:"₹7.5 L total",ex:"CAT / XAT / MAT"},
+{n:"PGDM (Retail Mgmt)",lv:"pg",d:"2 Yrs",e:"Graduation 50%+",f:"₹7.5 L total",ex:"CAT / MAT"},
+]},
+{id:96,n:"Sampurnanand Sanskrit Uni",f:"Sampurnanand Sanskrit University Varanasi",l:"Varanasi, Uttar Pradesh",r:"up",t:"2",na:"B+",ni:"",w:"https://www.ssvv.up.nic.in",img:"https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=200&q=80",c:[
+{n:"Shastri (BA equivalent)",lv:"ug",d:"3 Yrs",e:"10+2 any 45%+",f:"₹1,500/yr",ex:"University Entrance"},
+{n:"Acharya (MA equivalent)",lv:"pg",d:"2 Yrs",e:"Shastri 45%+",f:"₹1,500/yr",ex:"University Entrance"},
+{n:"Vidyavaridhi (Ph.D)",lv:"phd",d:"3–5 Yrs",e:"Acharya 55%+",f:"₹2,000/yr",ex:"Interview"},
+]},
+{id:97,n:"Amity Delhi",f:"Amity University Delhi Campus",l:"Delhi/Noida Border",r:"delhi",t:"private",na:"A+",ni:"Top 100",w:"https://www.amity.edu",img:"https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 60%+",f:"₹2.6 L/yr",ex:"Amity JEE / JEE Main"},
+{n:"BBA",lv:"ug",d:"3 Yrs",e:"10+2 any 55%+",f:"₹1.85 L/yr",ex:"Amity Written Test"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 55%+, CAT/MAT",f:"₹3.5 L/yr",ex:"CAT / Amity Test"},
+]},
+{id:98,n:"Bennett Media & Law",f:"Bennett University – School of Law & Media",l:"Greater Noida, UP",r:"ncr",t:"2",na:"A",ni:"",w:"https://www.bennett.edu.in",img:"https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=200&q=80",c:[
+{n:"BA LLB (Hons)",lv:"ug",d:"5 Yrs",e:"10+2 any 50%+, CLAT/LSAT",f:"₹2.5 L/yr",ex:"CLAT / LSAT"},
+{n:"LLM",lv:"pg",d:"1 Yr",e:"LLB 55%+",f:"₹2 L/yr",ex:"Written Test"},
+{n:"B.Des (Media)",lv:"ug",d:"4 Yrs",e:"10+2 any 55%+",f:"₹2 L/yr",ex:"Aptitude Test"},
+]},
+{id:99,n:"AKGEC Ghaziabad",f:"Ajay Kumar Garg Engineering College",l:"Ghaziabad, UP",r:"ncr",t:"private",na:"B+",ni:"",w:"https://www.akgec.ac.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, JEE Main/UPCET",f:"₹1 L/yr",ex:"JEE Main / UPCET"},
+{n:"M.Tech",lv:"pg",d:"2 Yrs",e:"B.Tech + GATE",f:"₹90,000/yr",ex:"GATE"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 45%+, MAT",f:"₹80,000/yr",ex:"MAT / CMAT"},
+]},
+{id:100,n:"Manav Rachna Int'l Inst.",f:"Manav Rachna International Institute Faridabad",l:"Faridabad, Haryana (NCR)",r:"ncr",t:"private",na:"A",ni:"",w:"https://manavrachna.edu.in",img:"https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 50%+, JEE Main",f:"₹1.8 L/yr",ex:"JEE Main / MR Entrance"},
+{n:"BBA",lv:"ug",d:"3 Yrs",e:"10+2 any 50%+",f:"₹1.4 L/yr",ex:"Written Test"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, CAT/MAT",f:"₹1.9 L/yr",ex:"CAT / MAT"},
+]},
+{id:101,n:"GL Bajaj Mathura",f:"GL Bajaj Group of Institutions Mathura",l:"Mathura, Uttar Pradesh",r:"ncr",t:"private",na:"B+",ni:"",w:"https://glbimr.org",img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, JEE Main",f:"₹80,000/yr",ex:"JEE Main / UPCET"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 45%+, MAT",f:"₹90,000/yr",ex:"MAT / CMAT"},
+]},
+{id:102,n:"LBSIM Delhi",f:"Lal Bahadur Shastri Institute of Management Delhi",l:"Dwarka, New Delhi",r:"delhi",t:"private",na:"A",ni:"Top 75 Mgmt",w:"https://www.lbsim.ac.in",img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=200&q=80",c:[
+{n:"PGDM",lv:"pg",d:"2 Yrs",e:"Graduation any 50%+, CAT/XAT/MAT",f:"₹5.95 L/yr",ex:"CAT / XAT / MAT"},
+{n:"PGDM (IT)",lv:"pg",d:"2 Yrs",e:"Graduation 50%+",f:"₹5.95 L/yr",ex:"CAT / XAT"},
+]},
+{id:103,n:"Uttarakhand Tech. Uni",f:"Uttarakhand Technical University (UTU) Dehradun",l:"Dehradun, Uttarakhand",r:"up",t:"2",na:"A",ni:"",w:"https://www.utu.ac.in",img:"https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80",c:[
+{n:"B.Tech",lv:"ug",d:"4 Yrs",e:"10+2 PCM 45%+, JEE Main",f:"₹80,000–1.5 L/yr",ex:"JEE Main / UTU Entrance"},
+{n:"MBA",lv:"pg",d:"2 Yrs",e:"Graduation 50%+, MAT/CMAT",f:"₹70,000–1 L/yr",ex:"MAT / CMAT"},
+{n:"MCA",lv:"pg",d:"2 Yrs",e:"BCA/BSc Maths 50%+",f:"₹60,000/yr",ex:"UTU Entrance"},
+]},
+{id:104,n:"Bhagini Nivedita College",f:"Bhagini Nivedita College (DU)",l:"Kair, New Delhi",r:"delhi",t:"2",na:"A",ni:"",w:"https://www.bncollege.ac.in",img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=200&q=80",c:[
+{n:"B.A. (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 85%+, CUET (Women)",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.Sc (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 PCM/PCB 85%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+{n:"B.Com (Hons)",lv:"ug",d:"3 Yrs",e:"10+2 any 85%+, CUET",f:"₹12,000/yr",ex:"CUET UG"},
+]},
+{id:105,n:"BBDU Medical",f:"Babu Banarasi Das University – Medical School Lucknow",l:"Lucknow, Uttar Pradesh",r:"up",t:"private",na:"A",ni:"",w:"https://bbdu.ac.in",img:"https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=200&q=80",c:[
+{n:"MBBS",lv:"ug",d:"5.5 Yrs",e:"10+2 PCB 60%+, NEET UG",f:"₹11 L/yr",ex:"NEET UG"},
+{n:"BDS",lv:"ug",d:"5 Yrs",e:"10+2 PCB 50%+, NEET UG",f:"₹5 L/yr",ex:"NEET UG"},
+{n:"B.Sc Nursing",lv:"ug",d:"4 Yrs",e:"10+2 PCB 45%+",f:"₹1.2 L/yr",ex:"State Entrance"},
+{n:"B.Pharm",lv:"ug",d:"4 Yrs",e:"10+2 PCB/PCM 45%+",f:"₹90,000/yr",ex:"UPCPAT / Merit"},
+]},
+];
+
+// Build course name list for suggestions
+const ALL_NAMES=[...new Set(C.flatMap(x=>x.c.map(y=>y.n)))].sort();
+let QF={r:'all',t:'all'};
+let Q='',EX=new Set(),PAGE=1,RES=[];
+const PER=10;
+
+function lc(l){return{ug:'lug',pg:'lpg',phd:'lphd',dip:'ldip'}[l]||'lug';}
+function tl(t){return{1:'⭐ Tier 1','2':'🔹 Tier 2',private:'🏢 Private'}[t]||'';}
+function tc(t){return{1:'ct1','2':'ct2',private:'ctp'}[t]||'ctp';}
+function rl(r){return{delhi:'Delhi',ncr:'Delhi NCR',up:'Uttar Pradesh'}[r]||r;}
+
+function hs(){
+  const v=document.getElementById('si').value.trim();
+  Q=v;
+  document.getElementById('scl').classList.toggle('show',v.length>0);
+  us(v);
+  if(v.length>=1){EX.clear();PAGE=1;search(v);}
+  else showIntro();
+}
+
+function search(q){
+  const ql=q.toLowerCase();
+  RES=[];
+  C.forEach(col=>{
+    if(QF.r!=='all'&&col.r!==QF.r)return;
+    if(QF.t!=='all'&&col.t!==QF.t)return;
+    const m=col.c.filter(x=>x.n.toLowerCase().includes(ql));
+    if(m.length)RES.push({col,m});
+  });
+  RES.sort((a,b)=>({'1':0,'2':1,private:2}[a.col.t]||2)-({'1':0,'2':1,private:2}[b.col.t]||2));
+  render();
+}
+
+function render(){
+  const rs=document.getElementById('rs');
+  if(!RES.length){
+    rs.innerHTML=`<div class="empty"><i class="fas fa-search-minus"></i><h3 style="margin-bottom:.4rem">No colleges found</h3><p>Try a different course name or remove filters.</p></div>`;
+    return;
+  }
+  const total=RES.length,pages=Math.ceil(total/PER);
+  const sl=RES.slice((PAGE-1)*PER,PAGE*PER);
+  const tc1=RES.filter(x=>x.col.t==='1').length;
+  const tc2=RES.filter(x=>x.col.t==='2').length;
+  const tcp=RES.filter(x=>x.col.t==='private').length;
+  let h=`<div class="disc"><i class="fas fa-shield-alt"></i><p><strong>Verified Data:</strong> Fees & eligibility from official college websites & NIRF 2025. Always verify before applying. Updated May 2025.</p></div>
+  <div class="sbar">
+    <div style="display:flex;align-items:center;gap:.65rem;flex-wrap:wrap">
+      <div class="sbar-q">Results for "<span style="color:var(--a)">${Q}</span>"</div>
+      <div class="sbar-c">${total} college${total!==1?'s':''}</div>
+      ${tc1?`<span class="tp tp1">⭐ ${tc1} Tier 1</span>`:''}
+      ${tc2?`<span class="tp tp2">🔹 ${tc2} Tier 2</span>`:''}
+      ${tcp?`<span class="tp" style="background:rgba(167,139,250,.1);color:var(--a2);border-color:rgba(167,139,250,.25)">🏢 ${tcp} Private</span>`:''}
+    </div>
+    <span style="color:var(--dim);font-size:.73rem">Showing ${(PAGE-1)*PER+1}–${Math.min(PAGE*PER,total)} of ${total}</span>
+  </div>
+  <div class="cres">${sl.map(r=>card(r)).join('')}</div>`;
+  if(pages>1){
+    h+=`<div class="pag">`;
+    if(PAGE>1)h+=`<button class="pp" onclick="gp(${PAGE-1})">← Prev</button>`;
+    for(let i=1;i<=pages;i++)h+=`<button class="pp${i===PAGE?' pa':''}" onclick="gp(${i})">${i}</button>`;
+    if(PAGE<pages)h+=`<button class="pp" onclick="gp(${PAGE+1})">Next →</button>`;
+    h+=`</div>`;
+  }
+  rs.innerHTML=h;
+  EX.forEach(id=>{const e=document.getElementById('mc-'+id);if(e)e.classList.add('open');});
+}
+
+function card(r){
+  const col=r.col,op=EX.has(col.id);
+  return `<div class="cmc">
+    <div class="cmc-h" onclick="tog(${col.id})">
+      <img class="cmc-img" src="${col.img}" alt="${col.n}" onerror="this.src='https://images.unsplash.com/photo-1562774053-701939374585?w=200&q=80'" loading="lazy"/>
+      <div class="cmc-inf">
+        <div class="cmc-nm">${col.f}</div>
+        <div class="cmc-loc"><i class="fas fa-map-marker-alt"></i>${col.l}</div>
+        <div class="ctags">
+          <span class="ct ${tc(col.t)}">${tl(col.t)}</span>
+          <span class="ct ctr">${rl(col.r)}</span>
+          ${col.na&&col.na!=='—'?`<span class="ct ctn">NAAC ${col.na}</span>`:''}
+          <span class="ct ctm">${r.m.length} course${r.m.length!==1?'s':''} match</span>
+        </div>
+      </div>
+      <div class="cmc-r">
+        ${col.ni?`<div class="nirf-tag"><i class="fas fa-trophy"></i>${col.ni}</div>`:''}
+        <button class="tbtn" onclick="event.stopPropagation();tog(${col.id})">
+          <i class="fas fa-${op?'chevron-up':'book-open'}"></i>${op?'Hide':'View Courses'}
+        </button>
+        <a href="${col.w}" target="_blank" onclick="event.stopPropagation()" class="wlink"><i class="fas fa-external-link-alt"></i>Official Site</a>
+      </div>
+    </div>
+    <div class="mc${op?' open':''}" id="mc-${col.id}">
+      <div class="mc-hd"><i class="fas fa-book-open"></i>Matched Courses — Fee, Duration & Eligibility</div>
+      <div style="overflow-x:auto">
+        <table class="mct">
+          <thead><tr><th>Course</th><th>Duration</th><th>Eligibility</th><th>Fee / Year</th><th>Entrance Exam</th></tr></thead>
+          <tbody>${r.m.map(x=>`<tr>
+            <td><span class="cnc">${x.n}</span><span class="lv ${lc(x.lv)}">${x.lv.toUpperCase()}</span></td>
+            <td class="durc"><i class="fas fa-clock" style="color:var(--a);font-size:.65rem;margin-right:3px"></i>${x.d}</td>
+            <td class="elic">${x.e}</td>
+            <td class="feec">${x.f}</td>
+            <td class="entc">${x.ex}</td>
+          </tr>`).join('')}</tbody>
+        </table>
+      </div>
+      <a href="${col.w}" class="vl" target="_blank"><i class="fas fa-external-link-alt"></i>Visit Official Website</a>
+    </div>
+  </div>`;
+}
+
+function tog(id){
+  const el=document.getElementById('mc-'+id);if(!el)return;
+  if(EX.has(id)){EX.delete(id);el.classList.remove('open');}
+  else{EX.add(id);el.classList.add('open');}
+  const btn=el.previousElementSibling.querySelector('.tbtn');
+  if(btn){const o=EX.has(id);btn.innerHTML=`<i class="fas fa-${o?'chevron-up':'book-open'}"></i>${o?'Hide':'View Courses'}`;}
+}
+
+function gp(p){PAGE=p;render();scrollTo({top:document.getElementById('rs').offsetTop-75,behavior:'smooth'});}
+
+function us(q){
+  const b=document.getElementById('sugg');
+  if(!q){b.classList.remove('show');return;}
+  const ql=q.toLowerCase();
+  const m=ALL_NAMES.filter(n=>n.toLowerCase().includes(ql)).slice(0,8);
+  if(!m.length){b.classList.remove('show');return;}
+  b.innerHTML=m.map(name=>{
+    const cnt=C.filter(col=>col.c.some(x=>x.n.toLowerCase().includes(ql))).length;
+    return `<div class="si2" onmousedown="sel('${name.replace(/'/g,"\'")}')">
+      <span class="si2-ic"><i class="fas fa-book"></i></span>
+      <div class="si2-txt"><strong>${name}</strong><small>course</small></div>
+      <span class="si2-cnt">${cnt} college${cnt!==1?'s':''}</span>
+    </div>`;
+  }).join('');
+  b.classList.add('show');
+}
+
+function showS(){if(Q.length>=1)us(Q);}
+function hideS(){setTimeout(()=>document.getElementById('sugg').classList.remove('show'),180);}
+function sel(name){
+  document.getElementById('si').value=name;
+  document.getElementById('sugg').classList.remove('show');
+  document.getElementById('scl').classList.add('show');
+  Q=name;EX.clear();PAGE=1;search(name);
+}
+function qs(name){
+  document.getElementById('si').value=name;
+  document.getElementById('scl').classList.add('show');
+  Q=name;EX.clear();PAGE=1;search(name);
+  scrollTo({top:document.getElementById('rs').offsetTop-75,behavior:'smooth'});
+}
+function cls(){
+  document.getElementById('si').value='';
+  document.getElementById('scl').classList.remove('show');
+  document.getElementById('sugg').classList.remove('show');
+  Q='';EX.clear();showIntro();
+}
+function showIntro(){
+  document.getElementById('rs').innerHTML=`<div class="intro"><span class="intro-ic"><i class="fas fa-graduation-cap"></i></span><h2>Start Typing a Course</h2><p>Search any course above and instantly see all colleges offering it with fees, duration, eligibility & entrance exam info.</p></div>`;
+}
+function setF(k,v,btn){
+  QF[k]=v;
+  document.querySelectorAll('.qf-row .qf').forEach(b=>{if(b.getAttribute('onclick')?.includes(`'${k}'`))b.classList.remove('act','act2');});
+  btn.classList.add(k==='r'?'act':'act2');
+  if(Q){PAGE=1;EX.clear();search(Q);}
+}
+// Init header counts
+const allCr=new Set(C.flatMap(x=>x.c.map(y=>y.n)));
+document.getElementById('totC').textContent=C.length;
+document.getElementById('totCr').textContent=allCr.size+'+';
+</script></body></html>
